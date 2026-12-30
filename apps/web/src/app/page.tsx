@@ -1,5 +1,368 @@
-import { redirect } from "next/navigation";
+import {
+  Activity,
+  ArrowUpRight,
+  BatteryCharging,
+  BellOff,
+  Cpu,
+  Download,
+  Lock,
+  Radio,
+  ShieldCheck,
+  Smartphone,
+  Volume2,
+} from "lucide-react";
+import Link from "next/link";
+
+const WORKFLOW_STEPS = [
+  {
+    number: "01",
+    title: "Deteksi lokal tanpa internet",
+    description:
+      "Limit switch (Pin 14) memantau silinder kunci dan sensor getar SW-420 (Pin 27) langsung membunyikan sirine lokal bila ada gangguan.",
+    icon: Activity,
+  },
+  {
+    number: "02",
+    title: "Sinkronisasi HTTPS ke Supabase",
+    description:
+      "ESP32 mengirim status lewat HTTPS ke Edge Function dengan Device API Key per perangkat yang di-hash di database.",
+    icon: Radio,
+  },
+  {
+    number: "03",
+    title: "Pantau dan kendalikan",
+    description:
+      "Lihat status kunci, alarm, baterai, serta riwayat kejadian secara realtime dari aplikasi web atau Android.",
+    icon: Smartphone,
+  },
+] as const;
+
+const COMPONENTS = [
+  {
+    name: "ESP32",
+    spec: "WiFi + FreeRTOS",
+    role: "Menjalankan logika alarm lokal terpisah dari koneksi jaringan.",
+    icon: Cpu,
+  },
+  {
+    name: "Limit Switch",
+    spec: "GPIO 14 (INPUT_PULLUP)",
+    role: "Mendeteksi silinder Dekkson terkunci atau terbuka dengan debounce 50 ms.",
+    icon: Lock,
+  },
+  {
+    name: "Sensor Getar SW-420",
+    spec: "GPIO 27 (Interrupt)",
+    role: "Memicu alarm bila terdeteksi 3 pulsa getaran dalam 2 detik.",
+    icon: Activity,
+  },
+  {
+    name: "Sirine Lokal",
+    spec: "GPIO 26 (Transistor)",
+    role: "Mati otomatis setelah 15 detik, saat kunci dibuka, atau diperintah.",
+    icon: Volume2,
+  },
+  {
+    name: "Baterai Li-Ion",
+    spec: "GPIO 34 (ADC 3.2 V - 4.2 V)",
+    role: "Menampilkan persentase, tegangan, dan estimasi sisa hari pemakaian.",
+    icon: BatteryCharging,
+  },
+  {
+    name: "Kontrol Jarak Jauh",
+    spec: "Supabase + RLS",
+    role: "Matikan alarm dan atur saklar proteksi khusus oleh pemilik akun.",
+    icon: BellOff,
+  },
+] as const;
 
 export default function HomePage() {
-  redirect("/dashboard");
+  return (
+    <div className="min-h-screen bg-zinc-950 text-zinc-100">
+      <header className="sticky top-0 z-20 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3">
+          <Link href="/" className="flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500 text-zinc-950">
+              <Lock className="h-4 w-4" strokeWidth={2.2} />
+            </span>
+            <span className="text-sm font-bold tracking-tight text-zinc-100">
+              Smart Disc Lock
+            </span>
+          </Link>
+
+          <nav className="hidden items-center gap-6 text-sm text-zinc-400 md:flex">
+            <a href="#cara-kerja" className="hover:text-zinc-100">
+              Cara Kerja
+            </a>
+            <a href="#komponen" className="hover:text-zinc-100">
+              Komponen
+            </a>
+            <a href="#tim" className="hover:text-zinc-100">
+              Tim
+            </a>
+            <Link href="/about" className="hover:text-zinc-100">
+              About
+            </Link>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Link
+              href="/dashboard"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3.5 text-xs font-semibold text-zinc-100 transition hover:border-zinc-500 sm:text-sm"
+            >
+              <span>Buka aplikasi web</span>
+              <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
+            </Link>
+            <Link
+              href="/download"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 text-xs font-semibold text-zinc-950 transition hover:bg-emerald-400 sm:text-sm"
+            >
+              <Download className="h-4 w-4" strokeWidth={2} />
+              <span className="hidden sm:inline">Download APK</span>
+              <span className="sm:hidden">APK</span>
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-4 pb-16 pt-16 text-center sm:pt-24">
+          <Link
+            href="/download"
+            className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900 px-4 text-xs text-zinc-400 transition hover:border-zinc-700 hover:text-zinc-100"
+          >
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            <span>Tersedia untuk dashboard Web dan Android (APK)</span>
+            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
+          </Link>
+
+          <h1 className="mt-6 max-w-4xl text-4xl font-extrabold tracking-tight text-zinc-100 sm:text-6xl">
+            Gembok cakram pintar yang tetap siaga tanpa internet
+          </h1>
+
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+            Smart Disc Lock menggabungkan silinder Dekkson, ESP32, limit switch,
+            dan sensor getar SW-420. Sirine bekerja lokal, pemantauan dan riwayat
+            kejadian tersinkron langsung lewat Supabase.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/download"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm font-bold text-zinc-950 transition hover:bg-emerald-400"
+            >
+              <Download className="h-4 w-4" strokeWidth={2.2} />
+              Download APK
+            </Link>
+            <Link
+              href="/dashboard"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-6 text-sm font-semibold text-zinc-100 transition hover:border-emerald-500"
+            >
+              Buka aplikasi web
+              <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
+            </Link>
+          </div>
+
+          <div className="mt-14 w-full max-w-4xl rounded-2xl border border-zinc-800 bg-zinc-900 p-4 text-left sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-4">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500 text-zinc-950">
+                  <Lock className="h-4 w-4" strokeWidth={2} />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-zinc-100">
+                    Pratinjau Dashboard
+                  </p>
+                  <p className="font-mono text-xs text-zinc-500">
+                    Dekkson IoT Monitor
+                  </p>
+                </div>
+              </div>
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 py-1 text-xs font-medium text-sky-400">
+                <Radio className="h-3.5 w-3.5" strokeWidth={2} />
+                Realtime Terhubung
+              </span>
+            </div>
+
+            <div className="mt-5 grid gap-4 sm:grid-cols-3">
+              <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
+                <p className="text-xs uppercase tracking-wide text-zinc-500">
+                  Status Kunci
+                </p>
+                <p className="mt-2 flex items-center gap-2 text-xl font-bold text-emerald-400">
+                  <Lock className="h-5 w-5" strokeWidth={2} />
+                  TERKUNCI
+                </p>
+                <p className="mt-2 font-mono text-xs text-zinc-400">
+                  Limit switch Pin 14
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
+                <p className="text-xs uppercase tracking-wide text-zinc-500">
+                  Status Alarm
+                </p>
+                <p className="mt-2 flex items-center gap-2 text-xl font-bold text-emerald-400">
+                  <ShieldCheck className="h-5 w-5" strokeWidth={2} />
+                  AMAN
+                </p>
+                <p className="mt-2 font-mono text-xs text-zinc-400">
+                  Proteksi: ON (SW-420 Pin 27)
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
+                <p className="text-xs uppercase tracking-wide text-zinc-500">
+                  Daya Baterai
+                </p>
+                <p className="mt-2 flex items-baseline justify-between">
+                  <span className="font-mono text-xl font-bold text-emerald-400">
+                    92%
+                  </span>
+                  <span className="font-mono text-xs text-zinc-400">4.12 V</span>
+                </p>
+                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
+                  <div className="h-full w-[92%] rounded-full bg-emerald-500" />
+                </div>
+                <p className="mt-2 font-mono text-xs text-zinc-400">
+                  Contoh tampilan
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="cara-kerja"
+          className="border-t border-zinc-800 bg-zinc-950 py-16"
+        >
+          <div className="mx-auto w-full max-w-6xl px-4">
+            <h2 className="text-2xl font-bold tracking-tight text-zinc-100 sm:text-3xl">
+              Cara kerja sistem
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-zinc-400">
+              Jaringan hanya digunakan untuk memantau dan mengirim perintah.
+              Respons keamanan utama berjalan langsung di perangkat ESP32.
+            </p>
+
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              {WORKFLOW_STEPS.map((step) => {
+                const Icon = step.icon;
+                return (
+                  <article
+                    key={step.number}
+                    className="rounded-xl border border-zinc-800 bg-zinc-900 p-5"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs font-bold text-emerald-400">
+                        {step.number}
+                      </span>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-800 text-emerald-400">
+                        <Icon className="h-5 w-5" strokeWidth={2} />
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-base font-semibold text-zinc-100">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                      {step.description}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="komponen"
+          className="border-t border-zinc-800 bg-zinc-950 py-16"
+        >
+          <div className="mx-auto w-full max-w-6xl px-4">
+            <h2 className="text-2xl font-bold tracking-tight text-zinc-100 sm:text-3xl">
+              Komponen perangkat
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-zinc-400">
+              Arsitektur perangkat keras dan jalur akses data tanpa broker MQTT
+              publik.
+            </p>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {COMPONENTS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <article
+                    key={item.name}
+                    className="rounded-xl border border-zinc-800 bg-zinc-900 p-5"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-zinc-800 text-sky-400">
+                        <Icon className="h-5 w-5" strokeWidth={2} />
+                      </span>
+                      <div>
+                        <h3 className="text-sm font-semibold text-zinc-100">
+                          {item.name}
+                        </h3>
+                        <p className="font-mono text-xs text-zinc-500">
+                          {item.spec}
+                        </p>
+                      </div>
+                    </div>
+                    <p className="mt-3 text-sm text-zinc-400">{item.role}</p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="tim"
+          className="border-t border-zinc-800 bg-zinc-950 py-16"
+        >
+          <div className="mx-auto w-full max-w-6xl px-4">
+            <h2 className="text-2xl font-bold tracking-tight text-zinc-100 sm:text-3xl">
+              Tim pengembang
+            </h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <article className="rounded-xl border border-zinc-800 bg-zinc-900 p-5">
+                <p className="text-base font-semibold text-zinc-100">Mervin</p>
+                <p className="mt-1 text-sm text-zinc-400">
+                  Fondasi monorepo, backend Supabase, Edge Function, firmware
+                  ESP32, autentikasi, dashboard web, dan deploy Vercel.
+                </p>
+              </article>
+              <article className="rounded-xl border border-zinc-800 bg-zinc-900 p-5">
+                <p className="text-base font-semibold text-zinc-100">Naufal</p>
+                <p className="mt-1 text-sm text-zinc-400">
+                  Aplikasi Android (Expo), halaman About dan Download APK,
+                  pencarian log tanggal, serta grafik trigger WIB.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-zinc-800 bg-zinc-950 py-8">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs text-zinc-400 sm:flex-row sm:items-center">
+          <p className="font-mono">Smart Disc Lock / Dekkson IoT Monitor</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/about" className="hover:text-zinc-100">
+              About
+            </Link>
+            <Link href="/download" className="hover:text-zinc-100">
+              Download APK
+            </Link>
+            <Link href="/login" className="hover:text-zinc-100">
+              Masuk
+            </Link>
+            <Link href="/register" className="hover:text-zinc-100">
+              Daftar
+            </Link>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
 }
