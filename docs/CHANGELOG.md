@@ -4,6 +4,12 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-30 22:20 WIB - Mervin
+
+#### Fixed
+
+- [M] Memperbaiki `.github/workflows/auto-pr-develop.yml` dengan `set -euo pipefail`, membandingkan `origin/develop..HEAD`, dan menghapus `|| true` yang sebelumnya menyembunyikan kegagalan `gh pr create` sehingga status tampak hijau meski PR tidak terbuat.
+
 ### 2026-12-30 21:56 WIB - Mervin
 
 #### Fixed
