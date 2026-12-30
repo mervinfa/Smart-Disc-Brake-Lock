@@ -4,6 +4,18 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-30 23:42 WIB - Mervin
+
+#### Added
+
+- [M] Menambahkan `supabase/seed.sql` (idempoten) untuk akun demo `demo@smartdisclock.id` beserta 1 perangkat `Motor Kampus Demo`, contoh `activity_logs`, dan `telemetry_snapshots`.
+- [M] Menambahkan uji unit `apps/web/src/features/auth/__tests__/schemas.test.ts` untuk memvalidasi aturan kekuatan password pendaftaran.
+
+#### Changed
+
+- [M] Memperketat `registerSchema` di `apps/web/src/features/auth/schemas.ts` (minimal 8 karakter, minimal 1 huruf kapital, dan minimal 1 simbol).
+- [M] Menyempurnakan tampilan `AuthForm.tsx` dengan tombol kembali ke beranda, toggle tampilkan/sembunyikan password, serta indikator syarat keamanan password secara langsung saat daftar.
+
 ### 2026-12-30 23:32 WIB - Mervin
 
 #### Changed
