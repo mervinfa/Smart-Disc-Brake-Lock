@@ -23,6 +23,11 @@
   --font-mono: var(--font-jetbrains), monospace;
 }
 
+:root {
+  --font-inter: "Inter", sans-serif;
+  --font-jetbrains: "JetBrains Mono", monospace;
+}
+
 body {
   background-color: var(--color-zinc-950);
   color: var(--color-zinc-100);
