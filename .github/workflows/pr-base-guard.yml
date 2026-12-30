@@ -1,0 +1,17 @@
+name: PR Base Guard
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+    branches:
+      - main
+
+jobs:
+  enforce-develop-base:
+    runs-on: ubuntu-latest
+    if: github.head_ref == 'mervin' || github.head_ref == 'naufal'
+    steps:
+      - name: Cek target branch PR
+        run: |
+          echo "PR dari branch '${{ github.head_ref }}' harus diarahkan ke branch 'develop', bukan 'main'."
+          exit 1
