@@ -762,3 +762,16 @@ Di Vercel, Root Directory diatur ke `apps/web`. APK dibuat dengan `eas build --p
 | 4 | Firmware, uji perangkat, deploy | EAS Build, Download | Uji menyeluruh |
 
 Bila terlambat, tunda P1 lebih dulu (FR-17, FR-22), lalu light sleep.
+
+## 11. Aturan Pencatatan CHANGELOG
+
+Untuk mencegah konflik antara Mervin dan Naufal pada `docs/CHANGELOG.md`:
+
+1. Baca `docs/CHANGELOG.md` sebelum mulai mengerjakan perubahan apa pun.
+2. Tambahkan blok entri baru tepat di bawah `## [Unreleased]` (terbaru di atas) setiap kali kode, skema, API, atau perilaku berubah.
+3. Format heading WAJIB memuat tanggal, jam WIB, dan nama developer:
+   `### YYYY-MM-DD HH:mm WIB - Mervin` atau `### YYYY-MM-DD HH:mm WIB - Naufal`.
+4. Gunakan sub-bagian `#### Added`, `#### Changed`, `#### Fixed`, `#### Removed`, atau `#### Security` dengan awalan butir `[M]`, `[N]`, atau `[S]`.
+5. DILARANG mengedit atau menghapus blok milik developer lain. Jika terjadi konflik merge, gabungkan kedua blok secara utuh dan urutkan dari waktu terbaru ke terlama.
+
+Aturan lengkap berlaku mengikuti `docs/AGENTS.md` bagian 1.4.
