@@ -4,6 +4,12 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-30 22:48 WIB - Mervin
+
+#### Fixed
+
+- [S] Mengganti pemuatan font `next/font/google` pada `apps/web/src/app/layout.tsx` dengan stylesheet Google Fonts (`Inter` dan `JetBrains Mono`) serta variabel `--font-inter` dan `--font-jetbrains` di `apps/web/src/app/globals.css` untuk mengatasi error build Vercel `TypeError: Cannot read properties of null (reading '1')` di Next.js 15.5.
+
 ### 2026-12-30 22:43 WIB - Mervin
 
 #### Fixed
