@@ -4,6 +4,12 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-30 23:57 WIB - Mervin
+
+#### Changed
+
+- [M] Menyederhanakan `DiscLock3D.tsx` menjadi tampilan 3D murni tanpa kotak kartu, tombol status, dan label teks; menyisakan hanya tombol panah kiri/kanan kaca untuk mengganti kondisi kunci cakram (`locked`, `unlocked`, `alarm`).
+
 ### 2026-12-30 23:51 WIB - Mervin
 
 #### Changed
