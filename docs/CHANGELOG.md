@@ -4,6 +4,12 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-30 23:32 WIB - Mervin
+
+#### Changed
+
+- [S] Mengganti redirect halaman utama `/` (`apps/web/src/app/page.tsx`) menjadi landing page publik berisi ringkasan produk, pratinjau dashboard, cara kerja, komponen perangkat, tim, serta tombol arah ke `Download APK` (`/download`) dan `Buka aplikasi web` (`/dashboard`).
+
 ### 2026-12-30 22:48 WIB - Mervin
 
 #### Fixed
