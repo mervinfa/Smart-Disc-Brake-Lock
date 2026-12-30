@@ -133,11 +133,11 @@ export function DiscLock3D({
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
+    controls.dampingFactor = 0.045;
     controls.enablePan = false;
     controls.enableZoom = false;
     controls.autoRotate = true;
-    controls.autoRotateSpeed = 1.25;
+    controls.autoRotateSpeed = 1.05;
     controls.minPolarAngle = Math.PI * 0.18;
     controls.maxPolarAngle = Math.PI * 0.78;
     controls.target.set(0.25, 0, 0);
@@ -425,10 +425,10 @@ export function DiscLock3D({
             : colors.emerald[500];
       targetColor.set(hex);
 
-      ledMat.color.lerp(targetColor, 0.1);
-      ledMat.emissive.lerp(targetColor, 0.1);
-      glowRingMat.color.lerp(targetColor, 0.1);
-      statusPointLight.color.lerp(targetColor, 0.1);
+      ledMat.color.lerp(targetColor, 0.065);
+      ledMat.emissive.lerp(targetColor, 0.065);
+      glowRingMat.color.lerp(targetColor, 0.065);
+      statusPointLight.color.lerp(targetColor, 0.065);
 
       const pulse =
         currentMode === "alarm"
@@ -469,8 +469,8 @@ export function DiscLock3D({
   const MetaIcon = meta.icon;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 px-4 py-3">
+    <div className="glass-panel smooth-card relative overflow-hidden rounded-xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/80 px-4 py-3">
         <div className="flex items-center gap-2">
           <span
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold ${meta.badgeClass}`}
@@ -502,7 +502,7 @@ export function DiscLock3D({
         </button>
       </div>
 
-      <div className={`relative w-full bg-zinc-950 ${heightClassName}`}>
+      <div className={`relative w-full bg-zinc-950/60 ${heightClassName}`}>
         {webglError ? (
           <div className="flex h-full flex-col items-center justify-center px-6 text-center">
             <Rotate3d className="h-8 w-8 text-zinc-500" strokeWidth={1.8} />
@@ -522,18 +522,18 @@ export function DiscLock3D({
         )}
 
         <div className="pointer-events-none bottom-3 left-3 right-3 absolute flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900/90 px-2.5 py-1 text-xs text-zinc-400">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800/80 bg-zinc-900/65 px-2.5 py-1 text-xs text-zinc-400 backdrop-blur-md">
             <Rotate3d className="h-3.5 w-3.5 text-emerald-400" strokeWidth={2} />
             Seret untuk putar 360 derajat
           </span>
-          <span className="hidden rounded-lg border border-zinc-800 bg-zinc-900/90 px-2.5 py-1 font-mono text-xs text-zinc-400 sm:inline">
+          <span className="hidden rounded-md border border-zinc-800/80 bg-zinc-900/65 px-2.5 py-1 font-mono text-xs text-zinc-400 backdrop-blur-md sm:inline">
             Dekkson / SW-420
           </span>
         </div>
       </div>
 
       {showControls && (
-        <div className="border-t border-zinc-800 bg-zinc-900 p-3 sm:p-4">
+        <div className="border-t border-zinc-800/80 bg-zinc-900/60 p-3 backdrop-blur-md sm:p-4">
           <div className="grid grid-cols-3 gap-2">
             {(["locked", "unlocked", "alarm"] as const).map((item) => {
               const active = mode === item;

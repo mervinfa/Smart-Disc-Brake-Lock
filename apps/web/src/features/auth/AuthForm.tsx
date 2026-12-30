@@ -56,16 +56,21 @@ export function AuthForm({ mode }: AuthFormProps) {
   }
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-4 py-12">
+    <div className="relative mx-auto flex min-h-screen w-full max-w-md flex-col justify-center overflow-x-clip px-4 py-12">
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="anim-ambient absolute left-1/4 top-1/4 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
+        <div className="anim-ambient absolute bottom-1/4 right-1/4 h-64 w-64 rounded-full bg-sky-500/8 blur-3xl [animation-delay:4s]" />
+      </div>
+
       <Link
         href="/"
-        className="mb-4 inline-flex w-fit min-h-[44px] items-center gap-1.5 text-sm text-zinc-400 transition hover:text-zinc-100"
+        className="anim-fade-up mb-4 inline-flex w-fit min-h-[44px] items-center gap-1.5 text-sm text-zinc-400 transition duration-200 hover:text-zinc-100"
       >
         <ArrowLeft className="h-4 w-4" strokeWidth={2} />
         Kembali ke beranda
       </Link>
 
-      <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6 sm:p-7">
+      <div className="glass-panel anim-fade-up anim-delay-1 rounded-xl p-6 sm:p-7">
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500 text-zinc-950">
             <Lock className="h-5 w-5" strokeWidth={2.2} />
