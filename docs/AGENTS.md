@@ -46,6 +46,16 @@ Hanya satu migration terbuka dalam satu waktu. Migration yang sudah diterapkan D
 2. Commit: `tipe(area): deskripsi singkat`.
 3. DILARANG push langsung ke `main`. `main` harus selalu bisa di-build.
 
+### 1.4 Aturan CHANGELOG Anti-Konflik
+
+1. Sebelum mengubah kode atau dokumen, agent dan developer WAJIB membaca `docs/CHANGELOG.md`.
+2. Setiap perubahan kode, skema, API, konfigurasi, atau perilaku WAJIB dicatat di bawah `## [Unreleased]` pada `docs/CHANGELOG.md` sebelum commit/push.
+3. Setiap entri WAJIB memakai heading unik dengan tanggal, jam WIB, dan nama developer:
+   `### YYYY-MM-DD HH:mm WIB - Mervin` atau `### YYYY-MM-DD HH:mm WIB - Naufal`.
+4. Di dalam heading tersebut, gunakan sub-bagian `#### Added`, `#### Changed`, `#### Fixed`, `#### Removed`, atau `#### Security`, lalu awali setiap butir dengan penanda `[M]`, `[N]`, atau `[S]`.
+5. DILARANG mengedit, memindahkan, atau menyisipkan baris ke dalam blok entri developer lain. Selalu tambahkan blok baru tepat di bawah `## [Unreleased]` (terbaru di atas).
+6. Lakukan `git pull origin develop` sebelum menulis entri baru untuk mencegah konflik merge. Bila terjadi konflik pada `CHANGELOG.md`, pertahankan kedua blok entri secara utuh dan urutkan dari waktu terbaru ke terlama.
+
 ## 2. Zero AI-Slop
 
 1. DILARANG memakai em dash (U+2014), en dash (U+2013), atau dua tanda hubung sebagai tanda baca. Sintaks kode (flag CLI, operator, pemisah tabel Markdown) tidak termasuk.
