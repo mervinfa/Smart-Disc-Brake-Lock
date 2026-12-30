@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Smart Disc Lock",
+    "slug": "smart-disc-lock",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "smartdisclock",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#09090b",
+    "splash": {
+      "backgroundColor": "#09090b"
+    },
+    "android": {
+      "package": "com.smartdisclock.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#09090b"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

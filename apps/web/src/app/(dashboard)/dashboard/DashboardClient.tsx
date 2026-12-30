@@ -3,6 +3,7 @@
 import type { DeviceCommand } from "@smart-disc-lock/shared";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Lock, LogOut, Plus, Radio, Wifi, WifiOff } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { AlarmStatusCard, EmergencyBanner, useSirenAudio } from "@/features/alarm";
@@ -17,6 +18,12 @@ import type { ConnectionState, DeviceRow } from "@/lib/types";
 export interface DashboardClientProps {
   initialDevices: DeviceRow[];
   userEmail: string;
+}
+
+interface AlarmSummary {
+  lastAlarmAt: string | null;
+  lastAlarmOffAt: string | null;
+  lastDurationSeconds: number | null;
 }
 
 const OFFLINE_THRESHOLD_MS = 90_000;
@@ -42,6 +49,17 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
     () => devices.find((d) => d.id === selectedId) ?? devices[0] ?? null,
     [devices, selectedId],
   );
+
+  const summaryQuery = useQuery({
+    queryKey: ["alarm-summary", activeDevice?.id ?? ""],
+    enabled: Boolean(activeDevice?.id),
+    queryFn: async (): Promise<AlarmSummary> => {
+      const res = await fetch(`/api/devices/${activeDevice?.id}/summary`, { cache: "no-store" });
+      if (!res.ok) throw new Error("Gagal memuat ringkasan alarm");
+      const body = (await res.json()) as { data: AlarmSummary };
+      return body.data;
+    },
+  });
 
   const [connectionState, setConnectionState] = useState<ConnectionState>("connecting");
   const [nowMs, setNowMs] = useState(() => Date.now());
@@ -117,7 +135,8 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
         },
         () => {
           void queryClient.invalidateQueries({ queryKey: ["logs", activeDevice.id] });
-          void queryClient.invalidateQueries({ queryKey: ["series", activeDevice.id] });
+          void queryClient.invalidateQueries({ queryKey: ["trigger-series", activeDevice.id] });
+          void queryClient.invalidateQueries({ queryKey: ["alarm-summary", activeDevice.id] });
         },
       )
       .subscribe();
@@ -298,6 +317,20 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
             </span>
           )}
 
+          <Link
+            href="/about"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-xs font-medium text-zinc-400 hover:border-zinc-700 hover:text-zinc-100"
+          >
+            About
+          </Link>
+
+          <Link
+            href="/download"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-xs font-medium text-zinc-400 hover:border-zinc-700 hover:text-zinc-100"
+          >
+            Download APK
+          </Link>
+
           <button
             type="button"
             onClick={() => setShowRegisterForm((v) => !v)}
@@ -424,9 +457,9 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
             waitingCommand={waitingCommand}
             audioEnabled={siren.enabled}
             isTestingAudio={siren.isTesting}
-            lastAlarmAt={null}
-            lastAlarmOffAt={null}
-            lastDurationSeconds={null}
+            lastAlarmAt={summaryQuery.data?.lastAlarmAt ?? null}
+            lastAlarmOffAt={summaryQuery.data?.lastAlarmOffAt ?? null}
+            lastDurationSeconds={summaryQuery.data?.lastDurationSeconds ?? null}
             onToggleProtection={handleToggleProtection}
             onToggleAudio={siren.toggleEnabled}
             onTestSound={siren.playTest}

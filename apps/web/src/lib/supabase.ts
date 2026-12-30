@@ -41,13 +41,10 @@ export function createServiceSupabase() {
   });
 }
 
-export async function requireUser(): Promise<{
-  supabase: Awaited<ReturnType<typeof createServerSupabase>>;
-  user: User | null;
-}> {
+export async function requireUser(): Promise<User | null> {
   const supabase = await createServerSupabase();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  return { supabase, user };
+  return user;
 }

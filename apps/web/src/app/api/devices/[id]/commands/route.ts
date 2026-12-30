@@ -1,7 +1,7 @@
 import { sendCommandSchema } from "@smart-disc-lock/shared";
 import { z } from "zod";
 import { fail, ok, verifyOrigin } from "@/lib/http";
-import { requireUser } from "@/lib/supabase";
+import { createServerSupabase, requireUser } from "@/lib/supabase";
 
 const idSchema = z.string().uuid();
 
@@ -13,10 +13,11 @@ export async function POST(
     return fail("UNAUTHORIZED", "Asal permintaan tidak valid", 401);
   }
 
-  const { supabase, user } = await requireUser();
+  const user = await requireUser();
   if (!user) {
     return fail("UNAUTHORIZED", "Silakan login terlebih dahulu", 401);
   }
+  const supabase = await createServerSupabase();
 
   const { id } = await context.params;
   const parsedId = idSchema.safeParse(id);

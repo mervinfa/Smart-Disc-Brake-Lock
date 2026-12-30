@@ -1,13 +1,14 @@
 import { registerDeviceSchema } from "@smart-disc-lock/shared";
 import { fail, ok, verifyOrigin } from "@/lib/http";
-import { requireUser } from "@/lib/supabase";
+import { createServerSupabase, requireUser } from "@/lib/supabase";
 import { DEVICE_COLUMNS, type DeviceRow } from "@/lib/types";
 
 export async function GET() {
-  const { supabase, user } = await requireUser();
+  const user = await requireUser();
   if (!user) {
     return fail("UNAUTHORIZED", "Silakan login terlebih dahulu", 401);
   }
+  const supabase = await createServerSupabase();
 
   const { data, error } = await supabase
     .from("devices")
@@ -26,10 +27,11 @@ export async function POST(req: Request) {
     return fail("UNAUTHORIZED", "Asal permintaan tidak valid", 401);
   }
 
-  const { supabase, user } = await requireUser();
+  const user = await requireUser();
   if (!user) {
     return fail("UNAUTHORIZED", "Silakan login terlebih dahulu", 401);
   }
+  const supabase = await createServerSupabase();
 
   const parsed = registerDeviceSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) {
