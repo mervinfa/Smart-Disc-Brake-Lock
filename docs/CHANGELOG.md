@@ -4,6 +4,12 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-30 22:43 WIB - Mervin
+
+#### Fixed
+
+- [S] Mengecualikan folder `tests` pada `apps/web/tsconfig.json` agar `next build` di Vercel tidak gagal karena `tests/e2e/logs/logs.e2e.ts` mengimpor `@playwright/test` yang belum terpasang.
+
 ### 2026-12-30 22:20 WIB - Mervin
 
 #### Fixed
