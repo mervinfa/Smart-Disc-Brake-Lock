@@ -12,6 +12,7 @@ import {
   Volume2,
 } from "lucide-react";
 import Link from "next/link";
+import { DiscLock3D } from "@/features/lock";
 
 const WORKFLOW_STEPS = [
   {
@@ -82,7 +83,7 @@ export default function HomePage() {
       <header className="sticky top-0 z-20 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500 text-zinc-950">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-zinc-950">
               <Lock className="h-4 w-4" strokeWidth={2.2} />
             </span>
             <span className="text-sm font-bold tracking-tight text-zinc-100">
@@ -91,16 +92,16 @@ export default function HomePage() {
           </Link>
 
           <nav className="hidden items-center gap-6 text-sm text-zinc-400 md:flex">
-            <a href="#cara-kerja" className="hover:text-zinc-100">
+            <a href="#cara-kerja" className="transition hover:text-zinc-100">
               Cara Kerja
             </a>
-            <a href="#komponen" className="hover:text-zinc-100">
+            <a href="#komponen" className="transition hover:text-zinc-100">
               Komponen
             </a>
-            <a href="#tim" className="hover:text-zinc-100">
+            <a href="#tim" className="transition hover:text-zinc-100">
               Tim
             </a>
-            <Link href="/about" className="hover:text-zinc-100">
+            <Link href="/about" className="transition hover:text-zinc-100">
               About
             </Link>
           </nav>
@@ -108,16 +109,16 @@ export default function HomePage() {
           <div className="flex items-center gap-2">
             <Link
               href="/dashboard"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3.5 text-xs font-semibold text-zinc-100 transition hover:border-zinc-500 sm:text-sm"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-900 px-3.5 text-xs font-semibold text-zinc-100 transition hover:border-zinc-500 sm:text-sm"
             >
               <span>Buka aplikasi web</span>
               <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
             </Link>
             <Link
               href="/download"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 text-xs font-semibold text-zinc-950 transition hover:bg-emerald-400 sm:text-sm"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 text-xs font-bold text-zinc-950 transition hover:bg-emerald-400 sm:text-sm"
             >
-              <Download className="h-4 w-4" strokeWidth={2} />
+              <Download className="h-4 w-4" strokeWidth={2.2} />
               <span className="hidden sm:inline">Download APK</span>
               <span className="sm:hidden">APK</span>
             </Link>
@@ -126,107 +127,138 @@ export default function HomePage() {
       </header>
 
       <main>
-        <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-4 pb-16 pt-16 text-center sm:pt-24">
-          <Link
-            href="/download"
-            className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900 px-4 text-xs text-zinc-400 transition hover:border-zinc-700 hover:text-zinc-100"
-          >
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            <span>Tersedia untuk dashboard Web dan Android (APK)</span>
-            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
-          </Link>
-
-          <h1 className="mt-6 max-w-4xl text-4xl font-extrabold tracking-tight text-zinc-100 sm:text-6xl">
-            Gembok cakram pintar yang tetap siaga tanpa internet
-          </h1>
-
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-            Smart Disc Lock menggabungkan silinder Dekkson, ESP32, limit switch,
-            dan sensor getar SW-420. Sirine bekerja lokal, pemantauan dan riwayat
-            kejadian tersinkron langsung lewat Supabase.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pb-16 pt-12 lg:grid-cols-12 lg:pb-20 lg:pt-16">
+          <div className="lg:col-span-6">
             <Link
               href="/download"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm font-bold text-zinc-950 transition hover:bg-emerald-400"
+              className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900 px-4 text-xs text-zinc-400 transition hover:border-zinc-700 hover:text-zinc-100"
             >
-              <Download className="h-4 w-4" strokeWidth={2.2} />
-              Download APK
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span>Tersedia untuk Web dan Android (APK)</span>
+              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
             </Link>
-            <Link
-              href="/dashboard"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-6 text-sm font-semibold text-zinc-100 transition hover:border-emerald-500"
-            >
-              Buka aplikasi web
-              <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
-            </Link>
-          </div>
 
-          <div className="mt-14 w-full max-w-4xl rounded-2xl border border-zinc-800 bg-zinc-900 p-4 text-left sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-4">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500 text-zinc-950">
-                  <Lock className="h-4 w-4" strokeWidth={2} />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold text-zinc-100">
-                    Pratinjau Dashboard
-                  </p>
-                  <p className="font-mono text-xs text-zinc-500">
-                    Dekkson IoT Monitor
-                  </p>
-                </div>
-              </div>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 py-1 text-xs font-medium text-sky-400">
-                <Radio className="h-3.5 w-3.5" strokeWidth={2} />
-                Realtime Terhubung
-              </span>
+            <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-zinc-100 sm:text-5xl lg:text-6xl">
+              Gembok cakram pintar yang tetap siaga tanpa internet
+            </h1>
+
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+              Smart Disc Lock memadukan silinder Dekkson, ESP32, limit switch,
+              dan sensor getar SW-420. Sirine bekerja lokal, pemantauan dan
+              riwayat kejadian tersinkron langsung lewat Supabase.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href="/download"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm font-bold text-zinc-950 transition hover:bg-emerald-400"
+              >
+                <Download className="h-4 w-4" strokeWidth={2.2} />
+                Download APK
+              </Link>
+              <Link
+                href="/dashboard"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-6 text-sm font-semibold text-zinc-100 transition hover:border-emerald-500"
+              >
+                Buka aplikasi web
+                <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
+              </Link>
             </div>
 
-            <div className="mt-5 grid gap-4 sm:grid-cols-3">
-              <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-                <p className="text-xs uppercase tracking-wide text-zinc-500">
-                  Status Kunci
+            <div className="mt-8 grid grid-cols-3 gap-3 border-t border-zinc-800 pt-6">
+              <div>
+                <p className="font-mono text-lg font-bold text-emerald-400">
+                  {"< 500 ms"}
                 </p>
-                <p className="mt-2 flex items-center gap-2 text-xl font-bold text-emerald-400">
-                  <Lock className="h-5 w-5" strokeWidth={2} />
-                  TERKUNCI
-                </p>
-                <p className="mt-2 font-mono text-xs text-zinc-400">
-                  Limit switch Pin 14
-                </p>
+                <p className="mt-0.5 text-xs text-zinc-400">Respons sirine</p>
               </div>
-
-              <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-                <p className="text-xs uppercase tracking-wide text-zinc-500">
-                  Status Alarm
+              <div>
+                <p className="font-mono text-lg font-bold text-sky-400">
+                  15 detik
                 </p>
-                <p className="mt-2 flex items-center gap-2 text-xl font-bold text-emerald-400">
-                  <ShieldCheck className="h-5 w-5" strokeWidth={2} />
-                  AMAN
-                </p>
-                <p className="mt-2 font-mono text-xs text-zinc-400">
-                  Proteksi: ON (SW-420 Pin 27)
-                </p>
+                <p className="mt-0.5 text-xs text-zinc-400">Auto-off alarm</p>
               </div>
-
-              <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-                <p className="text-xs uppercase tracking-wide text-zinc-500">
-                  Daya Baterai
+              <div>
+                <p className="font-mono text-lg font-bold text-zinc-100">
+                  RLS 100%
                 </p>
-                <p className="mt-2 flex items-baseline justify-between">
-                  <span className="font-mono text-xl font-bold text-emerald-400">
-                    92%
+                <p className="mt-0.5 text-xs text-zinc-400">Isolasi akun</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <DiscLock3D initialMode="locked" heightClassName="h-[360px] sm:h-[420px]" />
+          </div>
+        </section>
+
+        <section className="border-t border-zinc-800 bg-zinc-950 py-12">
+          <div className="mx-auto w-full max-w-6xl px-4">
+            <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-4">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500 text-zinc-950">
+                    <Lock className="h-4 w-4" strokeWidth={2} />
                   </span>
-                  <span className="font-mono text-xs text-zinc-400">4.12 V</span>
-                </p>
-                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
-                  <div className="h-full w-[92%] rounded-full bg-emerald-500" />
+                  <div>
+                    <p className="text-sm font-semibold text-zinc-100">
+                      Pratinjau Status Perangkat
+                    </p>
+                    <p className="font-mono text-xs text-zinc-500">
+                      Contoh tampilan dashboard web dan mobile
+                    </p>
+                  </div>
                 </div>
-                <p className="mt-2 font-mono text-xs text-zinc-400">
-                  Contoh tampilan
-                </p>
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 py-1 text-xs font-medium text-sky-400">
+                  <Radio className="h-3.5 w-3.5" strokeWidth={2} />
+                  Realtime Terhubung
+                </span>
+              </div>
+
+              <div className="mt-5 grid gap-4 sm:grid-cols-3">
+                <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4 transition hover:border-zinc-700">
+                  <p className="text-xs uppercase tracking-wide text-zinc-500">
+                    Status Kunci
+                  </p>
+                  <p className="mt-2 flex items-center gap-2 text-xl font-bold text-emerald-400">
+                    <Lock className="h-5 w-5" strokeWidth={2} />
+                    TERKUNCI
+                  </p>
+                  <p className="mt-2 font-mono text-xs text-zinc-400">
+                    Limit switch Pin 14
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4 transition hover:border-zinc-700">
+                  <p className="text-xs uppercase tracking-wide text-zinc-500">
+                    Status Alarm
+                  </p>
+                  <p className="mt-2 flex items-center gap-2 text-xl font-bold text-emerald-400">
+                    <ShieldCheck className="h-5 w-5" strokeWidth={2} />
+                    AMAN
+                  </p>
+                  <p className="mt-2 font-mono text-xs text-zinc-400">
+                    Proteksi: ON (SW-420 Pin 27)
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4 transition hover:border-zinc-700">
+                  <p className="text-xs uppercase tracking-wide text-zinc-500">
+                    Daya Baterai
+                  </p>
+                  <p className="mt-2 flex items-baseline justify-between">
+                    <span className="font-mono text-xl font-bold text-emerald-400">
+                      92%
+                    </span>
+                    <span className="font-mono text-xs text-zinc-400">4.12 V</span>
+                  </p>
+                  <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
+                    <div className="h-full w-[92%] rounded-full bg-emerald-500" />
+                  </div>
+                  <p className="mt-2 font-mono text-xs text-zinc-400">
+                    Contoh tampilan
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -251,13 +283,13 @@ export default function HomePage() {
                 return (
                   <article
                     key={step.number}
-                    className="rounded-xl border border-zinc-800 bg-zinc-900 p-5"
+                    className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5 transition hover:border-zinc-700"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-bold text-emerald-400">
                         {step.number}
                       </span>
-                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-800 text-emerald-400">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-800 text-emerald-400">
                         <Icon className="h-5 w-5" strokeWidth={2} />
                       </span>
                     </div>
@@ -293,10 +325,10 @@ export default function HomePage() {
                 return (
                   <article
                     key={item.name}
-                    className="rounded-xl border border-zinc-800 bg-zinc-900 p-5"
+                    className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5 transition hover:border-zinc-700"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-zinc-800 text-sky-400">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-sky-400">
                         <Icon className="h-5 w-5" strokeWidth={2} />
                       </span>
                       <div>
@@ -325,14 +357,14 @@ export default function HomePage() {
               Tim pengembang
             </h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              <article className="rounded-xl border border-zinc-800 bg-zinc-900 p-5">
+              <article className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5 transition hover:border-zinc-700">
                 <p className="text-base font-semibold text-zinc-100">Mervin</p>
                 <p className="mt-1 text-sm text-zinc-400">
                   Fondasi monorepo, backend Supabase, Edge Function, firmware
                   ESP32, autentikasi, dashboard web, dan deploy Vercel.
                 </p>
               </article>
-              <article className="rounded-xl border border-zinc-800 bg-zinc-900 p-5">
+              <article className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5 transition hover:border-zinc-700">
                 <p className="text-base font-semibold text-zinc-100">Naufal</p>
                 <p className="mt-1 text-sm text-zinc-400">
                   Aplikasi Android (Expo), halaman About dan Download APK,
@@ -348,16 +380,16 @@ export default function HomePage() {
         <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs text-zinc-400 sm:flex-row sm:items-center">
           <p className="font-mono">Smart Disc Lock / Dekkson IoT Monitor</p>
           <div className="flex flex-wrap items-center gap-4">
-            <Link href="/about" className="hover:text-zinc-100">
+            <Link href="/about" className="transition hover:text-zinc-100">
               About
             </Link>
-            <Link href="/download" className="hover:text-zinc-100">
+            <Link href="/download" className="transition hover:text-zinc-100">
               Download APK
             </Link>
-            <Link href="/login" className="hover:text-zinc-100">
+            <Link href="/login" className="transition hover:text-zinc-100">
               Masuk
             </Link>
-            <Link href="/register" className="hover:text-zinc-100">
+            <Link href="/register" className="transition hover:text-zinc-100">
               Daftar
             </Link>
           </div>

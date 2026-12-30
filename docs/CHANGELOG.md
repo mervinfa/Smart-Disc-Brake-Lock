@@ -4,6 +4,18 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-30 23:47 WIB - Mervin
+
+#### Added
+
+- [M] Menambahkan komponen 3D interaktif `DiscLock3D` (`apps/web/src/features/lock/DiscLock3D.tsx`) menggunakan Three.js dan `OrbitControls` dengan tema cakram rem motor dan gembok pintar yang dapat diputar 360 derajat, dilengkapi animasi status `TERKUNCI`, `TERBUKA`, dan `ALARM` serta cleanup WebGL penuh saat unmount.
+- [S] Dependensi `three` dan `@types/three` pada `apps/web/package.json`.
+
+#### Changed
+
+- [S] Memperbarui landing page `/` (`apps/web/src/app/page.tsx`) dengan hero dua kolom yang menampilkan model 3D interaktif 360 derajat, ringkasan metrik, dan transisi hover yang lebih rapi sesuai token `PRD.md` bagian 6.
+- [M] Menyematkan visualisasi `DiscLock3D` pada `DashboardClient.tsx` yang mengikuti status perangkat secara langsung (`locked`, `unlocked`, `alarm`) serta menjadikan logo header mengarah ke beranda `/`.
+
 ### 2026-12-30 23:42 WIB - Mervin
 
 #### Added
