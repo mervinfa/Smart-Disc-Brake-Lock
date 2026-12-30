@@ -4,6 +4,13 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-30 23:51 WIB - Mervin
+
+#### Changed
+
+- [S] Menghapus badge kapsul (`rounded-full`) di hero landing page `/` dan menggantinya dengan eyebrow tipografi `border-l-2 border-emerald-500`.
+- [S] Menambahkan animasi halus (`fadeUpSmooth`, `ambientDrift`, `smooth-card`, `scroll-behavior: smooth` dengan dukungan `prefers-reduced-motion`) dan efek permukaan kaca (`glass-panel` dengan `backdrop-blur-md` dan aksen cahaya opasitas rendah) di `apps/web/src/app/globals.css`, `page.tsx`, `AuthForm.tsx`, `DashboardClient.tsx`, dan `DiscLock3D.tsx`.
+
 ### 2026-12-30 23:47 WIB - Mervin
 
 #### Added
