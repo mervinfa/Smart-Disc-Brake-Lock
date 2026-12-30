@@ -4,6 +4,17 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-30 22:10 WIB - Naufal
+
+#### Changed
+
+- [N] Mengubah mode `raw` (1 sampai 2 hari) pada grafik web (`TriggerChart`) dan mobile (`TriggerChartScreen`) menjadi grafik titik per kejadian (`ScatterChart` di Recharts dan `LineChart` tanpa garis di `react-native-gifted-charts`) sesuai `TDD.md` bagian 4.7, dilengkapi uji unit pemetaan seri titik.
+- [N] Merapikan tata letak responsif filter tanggal dan daftar kartu di `LogSection` serta kontrol tanggal di `TriggerChart` agar nyaman pada layout dua kolom dashboard 1280 px maupun mobile 375 px.
+
+#### Fixed
+
+- [N] Memperbaiki `typecheck` `@smart-disc-lock/mobile` pasca-integrasi monorepo dengan menambahkan augmentasi tipe `className` NativeWind di `apps/mobile/nativewind-env.d.ts` dan mengarahkan resolusi `@types/react` React 18 di `apps/mobile/tsconfig.json`.
+
 ### 2026-12-30 21:41 WIB - Mervin
 
 #### Changed
