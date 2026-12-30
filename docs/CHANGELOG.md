@@ -4,30 +4,23 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-30 22:20 WIB - Mervin
+
+#### Fixed
+
+- [M] Memperbaiki `.github/workflows/auto-pr-develop.yml` dengan `set -euo pipefail`, membandingkan `origin/develop..HEAD`, dan menghapus `|| true` yang sebelumnya menyembunyikan kegagalan `gh pr create` sehingga status tampak hijau meski PR tidak terbuat.
+
+### 2026-12-30 21:56 WIB - Mervin
+
+#### Fixed
+
+- [S] Menghapus duplikasi blok entri `2026-12-30 21:36 WIB - Mervin` di `docs/CHANGELOG.md` dan menguji alur auto-PR serta auto-merge ke `develop` setelah sinkronisasi dari `origin/main` (`be223f6`).
+
 ### 2026-12-30 21:41 WIB - Mervin
 
 #### Changed
 
 - [S] Menambahkan aturan wajib `CHANGELOG.md` anti-konflik (format heading tanggal, jam WIB, dan nama developer) pada `docs/AGENTS.md` bagian 1.4 dan `docs/TDD.md` bagian 11.
-
-### 2026-12-30 21:36 WIB - Mervin
-
-#### Added
-
-- [M] Workflow GitHub Actions `pr-base-guard.yml` (blokir PR dari `mervin`/`naufal` ke `main`), `auto-pr-develop.yml` (auto-PR dan auto-merge ke `develop`), serta template PR.
-- [M] Endpoint `GET /api/devices/[id]/summary` untuk ringkasan alarm terakhir (FR-21: `lastAlarmAt`, `lastAlarmOffAt`, `lastDurationSeconds`).
-- [M] Uji unit `packages/shared/src/__tests__/mervin.test.ts` (`U-DEV-01`, `U-BAT-01`).
-- [S] Dependensi `recharts` pada `apps/web/package.json` untuk grafik trigger.
-
-#### Changed
-
-- [M] `requireUser()` di `apps/web/src/lib/supabase.ts` diubah mengembalikan `User | null` agar selaras dengan pemanggilan `/api/logs` dan `/api/logs/series`.
-- [M] `DashboardClient.tsx` dihubungkan ke `/api/devices/[id]/summary`, invalidasi Realtime `["trigger-series", deviceId]` dan `["alarm-summary", deviceId]`, serta tautan navigasi `/about` dan `/download`.
-- [M] Mengintegrasikan `origin/develop` (PR #1 Naufal) ke branch `mervin` dan menghapus berkas stub `TriggerChart.tsx` dan `LogSection.tsx`.
-
-#### Fixed
-
-- [M] Menambahkan tipe eksplisit `CookieOptions` pada callback `setAll` di `apps/web/src/lib/supabase.ts` dan `apps/web/src/middleware.ts` untuk memperbaiki error TypeScript `TS7006`.
 
 ### 2026-12-30 21:36 WIB - Mervin
 
