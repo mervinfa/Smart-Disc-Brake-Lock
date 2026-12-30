@@ -4,20 +4,22 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
-### Added
+### 2026-12-30 21:36 WIB - Mervin
+
+#### Added
 
 - [M] Workflow GitHub Actions `pr-base-guard.yml` (blokir PR dari `mervin`/`naufal` ke `main`), `auto-pr-develop.yml` (auto-PR dan auto-merge ke `develop`), serta template PR.
 - [M] Endpoint `GET /api/devices/[id]/summary` untuk ringkasan alarm terakhir (FR-21: `lastAlarmAt`, `lastAlarmOffAt`, `lastDurationSeconds`).
 - [M] Uji unit `packages/shared/src/__tests__/mervin.test.ts` (`U-DEV-01`, `U-BAT-01`).
 - [S] Dependensi `recharts` pada `apps/web/package.json` untuk grafik trigger.
 
-### Changed
+#### Changed
 
 - [M] `requireUser()` di `apps/web/src/lib/supabase.ts` diubah mengembalikan `User | null` agar selaras dengan pemanggilan `/api/logs` dan `/api/logs/series`.
 - [M] `DashboardClient.tsx` dihubungkan ke `/api/devices/[id]/summary`, invalidasi Realtime `["trigger-series", deviceId]` dan `["alarm-summary", deviceId]`, serta tautan navigasi `/about` dan `/download`.
 - [M] Mengintegrasikan `origin/develop` (PR #1 Naufal) ke branch `mervin` dan menghapus berkas stub `TriggerChart.tsx` dan `LogSection.tsx`.
 
-### Fixed
+#### Fixed
 
 - [M] Menambahkan tipe eksplisit `CookieOptions` pada callback `setAll` di `apps/web/src/lib/supabase.ts` dan `apps/web/src/middleware.ts` untuk memperbaiki error TypeScript `TS7006`.
 
