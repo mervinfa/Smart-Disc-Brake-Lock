@@ -1,7 +1,7 @@
 "use client";
 
 import { colors } from "@smart-disc-lock/shared";
-import { Pause, Play, Rotate3d, ShieldAlert, ShieldCheck, Unlock } from "lucide-react";
+import { ChevronLeft, ChevronRight, Rotate3d } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -14,37 +14,12 @@ export interface DiscLock3DProps {
   heightClassName?: string;
 }
 
-const MODE_META: Record<
-  DiscLockVisualMode,
-  {
-    label: string;
-    hint: string;
-    colorHex: string;
-    badgeClass: string;
-    icon: typeof ShieldCheck;
-  }
-> = {
-  locked: {
-    label: "TERKUNCI",
-    hint: "Pin baja masuk ke lubang cakram, proteksi SW-420 siaga.",
-    colorHex: colors.emerald[500],
-    badgeClass: "border-emerald-500/40 bg-emerald-500/15 text-emerald-400",
-    icon: ShieldCheck,
-  },
-  unlocked: {
-    label: "TERBUKA",
-    hint: "Pin pengunci ditarik keluar, gembok siap dilepas.",
-    colorHex: colors.amber[500],
-    badgeClass: "border-amber-500/40 bg-amber-500/15 text-amber-400",
-    icon: Unlock,
-  },
-  alarm: {
-    label: "ALARM",
-    hint: "Getaran terdeteksi! Sirine aktif (auto-off 15 detik).",
-    colorHex: colors.rose[500],
-    badgeClass: "border-rose-500/50 bg-rose-600/20 text-rose-400",
-    icon: ShieldAlert,
-  },
+const MODE_ORDER: readonly DiscLockVisualMode[] = ["locked", "unlocked", "alarm"];
+
+const MODE_LABEL: Record<DiscLockVisualMode, string> = {
+  locked: "TERKUNCI",
+  unlocked: "TERBUKA",
+  alarm: "ALARM",
 };
 
 function createDiscShape(): THREE.Shape {
@@ -87,11 +62,9 @@ export function DiscLock3D({
 }: DiscLock3DProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [mode, setMode] = useState<DiscLockVisualMode>(initialMode);
-  const [autoRotate, setAutoRotate] = useState(true);
   const [webglError, setWebglError] = useState(false);
 
   const modeRef = useRef<DiscLockVisualMode>(initialMode);
-  const autoRotateRef = useRef<boolean>(true);
 
   useEffect(() => {
     setMode(initialMode);
@@ -102,9 +75,13 @@ export function DiscLock3D({
     modeRef.current = mode;
   }, [mode]);
 
-  useEffect(() => {
-    autoRotateRef.current = autoRotate;
-  }, [autoRotate]);
+  const cycleMode = (direction: -1 | 1) => {
+    setMode((prev) => {
+      const idx = MODE_ORDER.indexOf(prev);
+      const nextIdx = (idx + direction + MODE_ORDER.length) % MODE_ORDER.length;
+      return MODE_ORDER[nextIdx] ?? "locked";
+    });
+  };
 
   useEffect(() => {
     const container = containerRef.current;
@@ -129,7 +106,7 @@ export function DiscLock3D({
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(3.2, 2.1, 6.2);
+    camera.position.set(2.4, 1.5, 6.1);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -414,7 +391,7 @@ export function DiscLock3D({
       const t = clock.getElapsedTime();
       const currentMode = modeRef.current;
 
-      controls.autoRotate = autoRotateRef.current;
+      controls.autoRotate = true;
       controls.update();
 
       const hex =
@@ -465,99 +442,40 @@ export function DiscLock3D({
     };
   }, []);
 
-  const meta = MODE_META[mode];
-  const MetaIcon = meta.icon;
-
   return (
-    <div className="glass-panel smooth-card relative overflow-hidden rounded-xl">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/80 px-4 py-3">
-        <div className="flex items-center gap-2">
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold ${meta.badgeClass}`}
+    <div className={`relative w-full ${heightClassName}`}>
+      {webglError ? (
+        <div className="flex h-full flex-col items-center justify-center text-center">
+          <Rotate3d className="h-8 w-8 text-zinc-500" strokeWidth={1.8} />
+        </div>
+      ) : (
+        <div
+          ref={containerRef}
+          aria-label={`Model 3D cakram rem motor dengan status ${MODE_LABEL[mode]}`}
+          className="h-full w-full cursor-grab active:cursor-grabbing"
+        />
+      )}
+
+      {showControls && !webglError && (
+        <>
+          <button
+            type="button"
+            onClick={() => cycleMode(-1)}
+            aria-label="Kondisi kunci sebelumnya"
+            className="absolute left-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-zinc-800/80 bg-zinc-900/50 text-zinc-300 backdrop-blur-md transition duration-300 hover:border-zinc-600 hover:bg-zinc-800/70 hover:text-zinc-100 sm:left-2"
           >
-            <MetaIcon className="h-3.5 w-3.5" strokeWidth={2} />
-            {meta.label}
-          </span>
-          <span className="hidden font-mono text-xs text-zinc-500 sm:inline">
-            Model 3D Interaktif
-          </span>
-        </div>
+            <ChevronLeft className="h-5 w-5" strokeWidth={2} />
+          </button>
 
-        <button
-          type="button"
-          onClick={() => setAutoRotate((v) => !v)}
-          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-950 px-3 text-xs font-medium text-zinc-300 transition hover:border-zinc-500 hover:text-zinc-100"
-        >
-          {autoRotate ? (
-            <>
-              <Pause className="h-3.5 w-3.5" strokeWidth={2} />
-              Jeda putar
-            </>
-          ) : (
-            <>
-              <Play className="h-3.5 w-3.5" strokeWidth={2} />
-              Putar otomatis
-            </>
-          )}
-        </button>
-      </div>
-
-      <div className={`relative w-full bg-zinc-950/60 ${heightClassName}`}>
-        {webglError ? (
-          <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-            <Rotate3d className="h-8 w-8 text-zinc-500" strokeWidth={1.8} />
-            <p className="mt-3 text-sm font-medium text-zinc-100">
-              Pratinjau 3D tidak tersedia
-            </p>
-            <p className="mt-1 text-xs text-zinc-400">
-              Browser ini tidak mendukung WebGL.
-            </p>
-          </div>
-        ) : (
-          <div
-            ref={containerRef}
-            aria-label="Model 3D cakram rem motor dengan gembok pintar yang dapat diputar 360 derajat"
-            className="h-full w-full cursor-grab active:cursor-grabbing"
-          />
-        )}
-
-        <div className="pointer-events-none bottom-3 left-3 right-3 absolute flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800/80 bg-zinc-900/65 px-2.5 py-1 text-xs text-zinc-400 backdrop-blur-md">
-            <Rotate3d className="h-3.5 w-3.5 text-emerald-400" strokeWidth={2} />
-            Seret untuk putar 360 derajat
-          </span>
-          <span className="hidden rounded-md border border-zinc-800/80 bg-zinc-900/65 px-2.5 py-1 font-mono text-xs text-zinc-400 backdrop-blur-md sm:inline">
-            Dekkson / SW-420
-          </span>
-        </div>
-      </div>
-
-      {showControls && (
-        <div className="border-t border-zinc-800/80 bg-zinc-900/60 p-3 backdrop-blur-md sm:p-4">
-          <div className="grid grid-cols-3 gap-2">
-            {(["locked", "unlocked", "alarm"] as const).map((item) => {
-              const active = mode === item;
-              const itemMeta = MODE_META[item];
-              const ItemIcon = itemMeta.icon;
-              return (
-                <button
-                  key={item}
-                  type="button"
-                  onClick={() => setMode(item)}
-                  className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition ${
-                    active
-                      ? itemMeta.badgeClass
-                      : "border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-100"
-                  }`}
-                >
-                  <ItemIcon className="h-4 w-4" strokeWidth={2} />
-                  <span>{itemMeta.label}</span>
-                </button>
-              );
-            })}
-          </div>
-          <p className="mt-2.5 text-center text-xs text-zinc-400">{meta.hint}</p>
-        </div>
+          <button
+            type="button"
+            onClick={() => cycleMode(1)}
+            aria-label="Kondisi kunci berikutnya"
+            className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-zinc-800/80 bg-zinc-900/50 text-zinc-300 backdrop-blur-md transition duration-300 hover:border-zinc-600 hover:bg-zinc-800/70 hover:text-zinc-100 sm:right-2"
+          >
+            <ChevronRight className="h-5 w-5" strokeWidth={2} />
+          </button>
+        </>
       )}
     </div>
   );
