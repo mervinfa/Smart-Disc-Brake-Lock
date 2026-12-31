@@ -4,6 +4,12 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 10:34 WIB - Mervin
+
+#### Changed
+
+- [N] Merapikan halaman `/download` (`apps/web/src/app/download/page.tsx`, disetujui pemilik proyek pada sesi berjalan) sesuai `unslop` dan `docs/DESIGN.md`: menambahkan animasi bertahap (`anim-fade-up`, `smooth-card`, dan `ScrollReveal` dua arah pada langkah instalasi), merapikan header dan permukaan netral `zinc-900`/`zinc-950`, menyeragamkan ikon (`18 px`, stroke `1.75`), dan mengubah daftar langkah menjadi baris hairline tanpa kotak bertumpuk.
+
 ### 2026-12-31 10:32 WIB - Mervin
 
 #### Changed
