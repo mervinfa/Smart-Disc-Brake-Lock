@@ -4,6 +4,17 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 09:54 WIB - Mervin
+
+#### Added
+
+- [S] Menambahkan `docs/DESIGN.md` sebagai acuan sistem desain (token warna terkunci `PRD.md`, tipografi `Inter` dan `JetBrains Mono`, spasi 4 px, ikon Lucide, permukaan kaca, animasi tenang, dan aturan Zero AI-Slop).
+
+#### Changed
+
+- [M] Merapikan `LockStatusCard.tsx`, `BatteryCard.tsx`, dan `AlarmStatusCard.tsx` mengikuti prinsip `unslop`: sentence case pada label kartu, `tabular-nums` pada angka dan waktu `formatWib()`, stroke ikon seragam (`1.75`), dan permukaan kaca `.glass-panel`.
+- [N] Merapikan `apps/web/src/app/about/page.tsx` dan `apps/web/src/app/download/page.tsx` (disetujui pemilik proyek pada sesi berjalan): memakai `logo.png`, menghapus badge kapsul `rounded-full` dan label uppercase berjarak lebar, menyelaraskan daftar tim menjadi 3 anggota (Naufal, Irsyad, Mervin), serta menyeragamkan header mobile dan permukaan kaca.
+
 ### 2026-12-31 09:26 WIB - Mervin
 
 #### Changed

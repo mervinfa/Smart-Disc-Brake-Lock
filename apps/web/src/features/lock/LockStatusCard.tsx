@@ -9,32 +9,30 @@ export interface LockStatusCardProps {
 
 export function LockStatusCard({ isLocked, isOffline, updatedAt }: LockStatusCardProps) {
   return (
-    <article className="rounded-xl border border-zinc-800 bg-zinc-900 p-5">
+    <article className="glass-panel rounded-xl p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-zinc-400">
-            Status Silinder Kunci
-          </p>
-          <p className="mt-0.5 text-xs text-zinc-500">Limit switch Pin 14</p>
+          <p className="text-sm font-medium text-zinc-400">Status silinder kunci</p>
+          <p className="mt-1 font-mono text-xs text-zinc-500">Limit switch Pin 14</p>
         </div>
         <div
-          className={`flex h-11 w-11 items-center justify-center rounded-lg ${
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
             isLocked
               ? "bg-emerald-500/15 text-emerald-400"
               : "bg-amber-500/15 text-amber-400"
           }`}
         >
           {isLocked ? (
-            <Lock className="h-5 w-5" strokeWidth={2} />
+            <Lock className="h-5 w-5" strokeWidth={1.75} />
           ) : (
-            <LockOpen className="h-5 w-5" strokeWidth={2} />
+            <LockOpen className="h-5 w-5" strokeWidth={1.75} />
           )}
         </div>
       </div>
 
-      <div className="mt-4 flex items-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center gap-2">
         <span
-          className={`text-2xl font-bold ${
+          className={`text-2xl font-bold tracking-tight ${
             isLocked ? "text-emerald-400" : "text-amber-400"
           }`}
         >
@@ -47,7 +45,7 @@ export function LockStatusCard({ isLocked, isOffline, updatedAt }: LockStatusCar
         )}
       </div>
 
-      <p className="mt-3 font-mono text-xs text-zinc-400">
+      <p className="mt-3 font-mono text-xs tabular-nums text-zinc-400">
         {updatedAt ? `Diperbarui: ${formatWib(updatedAt)}` : "Belum ada data"}
       </p>
     </article>
