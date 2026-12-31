@@ -4,11 +4,98 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 10:02 WIB - Mervin
+
+#### Changed
+
+- [M] Menyelaraskan `EmergencyBanner.tsx`, `SimulationPanel.tsx`, dan `DashboardClient.tsx` sesuai `docs/DESIGN.md`: `tabular-nums`, sentence case, stroke ikon `1.75`, dan permukaan kaca `.glass-panel`.
+- [S] Menyelesaikan konflik merge `origin/develop` pada `docs/CHANGELOG.md` dan mempertahankan pembaruan `apps/mobile/src/features/auth/schemas.ts` milik Naufal.
+
+### 2026-12-31 09:54 WIB - Mervin
+
+#### Added
+
+- [S] Menambahkan `docs/DESIGN.md` sebagai acuan sistem desain (token warna terkunci `PRD.md`, tipografi `Inter` dan `JetBrains Mono`, spasi 4 px, ikon Lucide, permukaan kaca, animasi tenang, dan aturan Zero AI-Slop).
+
+#### Changed
+
+- [M] Merapikan `LockStatusCard.tsx`, `BatteryCard.tsx`, dan `AlarmStatusCard.tsx` mengikuti prinsip `unslop`: sentence case pada label kartu, `tabular-nums` pada angka dan waktu `formatWib()`, stroke ikon seragam (`1.75`), dan permukaan kaca `.glass-panel`.
+- [N] Merapikan `apps/web/src/app/about/page.tsx` dan `apps/web/src/app/download/page.tsx` (disetujui pemilik proyek pada sesi berjalan): memakai `logo.png`, menghapus badge kapsul `rounded-full` dan label uppercase berjarak lebar, menyelaraskan daftar tim menjadi 3 anggota (Naufal, Irsyad, Mervin), serta menyeragamkan header mobile dan permukaan kaca.
+
 ### 2026-12-31 09:30 WIB - Naufal
 
 #### Added
 
 - [N] Menautkan proyek EAS Build (`@ahmadnaufal14/smart-disc-lock`) pada `apps/mobile/app.json` dan menyelesaikan build APK Android profil `preview` (`com.smartdisclock.app` v0.1.0 build 1).
+
+### 2026-12-31 09:26 WIB - Mervin
+
+#### Changed
+
+- [S] Mengatur setiap bagian landing page (`/`) menjadi halaman penuh (`min-h-[calc(100svh-68px)]` dengan `lg:snap-y lg:snap-proximity`) agar tidak ada bagian berikutnya yang terpotong di tepi layar.
+- [S] Menyempurnakan tampilan mobile (`375 px`): header lebih ringkas, hero menaruh model 3D di atas dengan tombol penuh yang rapi, serta `ComponentScrollList.tsx` menaruh spesifikasi di bawah nama komponen agar tidak berdesakan.
+
+### 2026-12-31 09:23 WIB - Mervin
+
+#### Changed
+
+- [S] Memperbarui bagian `Tim` di `apps/web/src/app/page.tsx` menjadi 3 anggota: Naufal (Programmer), Irsyad (Desainer Casing), dan Mervin (Pengembang Dashboard).
+
+### 2026-12-31 09:16 WIB - Mervin
+
+#### Added
+
+- [S] Menambahkan `Component3DModel.tsx` (model 3D mini Three.js untuk `ESP32`, `Limit Switch`, `SW-420`, `Sirine`, `Baterai Li-Ion`, dan `Database & Akses`).
+
+#### Changed
+
+- [S] Menggabungkan bagian `Tentang alat` dan `Tampilan aplikasi` dengan slot screenshot siap ganti (`public/screenshots/web-dashboard.png` dan `public/screenshots/mobile-app.png`) beserta penjelasan fitur masing-masing.
+- [S] Mengganti judul dan deskripsi hero menjadi lebih natural tanpa menekankan offline/online.
+- [S] Mengganti ikon Lucide pada `ComponentScrollList.tsx` dengan model 3D berputar halus.
+- [S] Memperlambat seluruh durasi animasi (`ScrollReveal`, `ComponentScrollList`, `KineticWordmark`, `DiscLock3D`, dan `globals.css`) agar lebih tenang dan estetik.
+
+### 2026-12-31 09:09 WIB - Mervin
+
+#### Changed
+
+- [S] Memposisikan judul dan paragraf `Tentang alat` di tengah dan rata agar simetris pada `apps/web/src/app/page.tsx`.
+- [S] Mengganti bagian teks `Cara kerja` dengan bagian `Tampilan aplikasi` yang menampilkan mockup interaktif dashboard web dan aplikasi Android secara berdampingan (dengan animasi scroll dua arah).
+
+### 2026-12-31 09:04 WIB - Mervin
+
+#### Added
+
+- [S] Menambahkan `ScrollReveal.tsx` (animasi dua arah: muncul saat scroll turun, hilang saat scroll naik) dan `KineticWordmark.tsx` (wordmark `SmartDiscLock` yang bergerak halus mengikuti posisi scroll).
+
+#### Changed
+
+- [S] Merapikan landing page `/` menjadi lebih minimalis: menghapus `Pratinjau Status Perangkat`, 3 kotak statistik hero, label `Dekkson IoT Monitor / Web dan Android`, serta deskripsi panjang di `Cara kerja`.
+- [S] Memperbaiki kalimat deskripsi hero agar lebih natural dan menambahkan bagian `Tentang alat`.
+- [S] Mengubah `ComponentScrollList.tsx` menjadi animasi scroll dua arah (muncul satu per satu saat turun, menghilang satu per satu saat naik).
+
+### 2026-12-31 08:57 WIB - Mervin
+
+#### Added
+
+- [S] Menambahkan `apps/web/src/components/ComponentScrollList.tsx` dengan animasi `IntersectionObserver` yang memunculkan daftar komponen satu per satu saat di-scroll.
+
+#### Changed
+
+- [S] Mengganti semua logo ikon `Lock` dengan `apps/web/public/logo.png` pada navbar, kartu pratinjau, `/login`, `/register`, `/dashboard`, dan favicon di `layout.tsx`.
+- [S] Mengubah tombol navbar `/` menjadi `Login` (`/login`) dan `Daftar` (`/register`), menghapus kalimat deskripsi di bagian `Komponen perangkat`, dan memperbesar ukuran serta area model 3D agar seimbang dengan teks hero.
+- [M] Memperbesar skala model `DiscLock3D` (`1.02`) dan mendekatkan kamera (`2.5, 1.55, 7.6`).
+
+### 2026-12-31 08:50 WIB - Mervin
+
+#### Changed
+
+- [M] Menghapus dua cincin dasar (`baseRing` dan `glowRing`) di bawah model 3D cakram rem pada `DiscLock3D.tsx` serta menengahkan ulang titik fokus kamera.
+
+### 2026-12-31 08:44 WIB - Mervin
+
+#### Fixed
+
+- [M] Menjauhkan posisi kamera (`2.8, 1.9, 8.6`), menyesuaikan skala model (`0.88`), dan menambah tinggi kanvas pada landing page agar objek 3D cakram rem, kaliper, gembok, dan cincin dasar tidak terpotong di tepi frame.
 
 ### 2026-12-31 08:40 WIB - Naufal
 

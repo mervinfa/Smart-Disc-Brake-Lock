@@ -35,38 +35,38 @@ export function BatteryCard({ percent, voltage }: BatteryCardProps) {
         : Battery;
 
   return (
-    <article className="rounded-xl border border-zinc-800 bg-zinc-900 p-5">
+    <article className="glass-panel rounded-xl p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-zinc-400">
-            Daya Baterai
-          </p>
-          <p className="mt-0.5 text-xs text-zinc-500">Li-Ion 3.2 V sampai 4.2 V</p>
+          <p className="text-sm font-medium text-zinc-400">Daya baterai</p>
+          <p className="mt-1 font-mono text-xs text-zinc-500">Li-Ion 3.2 V sampai 4.2 V</p>
         </div>
-        <div className={`flex h-11 w-11 items-center justify-center rounded-lg bg-zinc-800 ${toneClass}`}>
-          <Icon className="h-5 w-5" strokeWidth={2} />
+        <div
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-zinc-800/80 ${toneClass}`}
+        >
+          <Icon className="h-5 w-5" strokeWidth={1.75} />
         </div>
       </div>
 
       <div className="mt-4 flex items-baseline justify-between gap-2">
-        <span className={`font-mono text-2xl font-bold ${toneClass}`}>
+        <span className={`font-mono text-2xl font-bold tabular-nums ${toneClass}`}>
           {percent === null ? "--" : `${safePercent}%`}
         </span>
-        <span className="font-mono text-sm text-zinc-400">
+        <span className="font-mono text-sm tabular-nums text-zinc-400">
           {voltage === null ? "-- V" : `${Number(voltage).toFixed(2)} V`}
         </span>
       </div>
 
-      <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-zinc-800">
+      <div className="mt-3 h-2 w-full overflow-hidden rounded-sm bg-zinc-800">
         <div
-          className={`h-full rounded-full transition-all ${barClass}`}
+          className={`h-full rounded-sm transition-all duration-500 ${barClass}`}
           style={{ width: `${Math.min(100, Math.max(0, safePercent))}%` }}
         />
       </div>
 
-      <div className="mt-3 flex items-center justify-between text-xs">
+      <div className="mt-3 flex items-center justify-between gap-2 text-xs">
         <span className={`font-semibold ${toneClass}`}>{level ?? "MENUNGGU DATA"}</span>
-        <span className="font-mono text-zinc-400">
+        <span className="font-mono tabular-nums text-zinc-400">
           {days === null ? "Estimasi: --" : `Estimasi: ${days} hari`}
         </span>
       </div>

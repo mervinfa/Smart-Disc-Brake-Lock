@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, Check, Eye, EyeOff, Lock, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Check, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -72,9 +72,11 @@ export function AuthForm({ mode }: AuthFormProps) {
 
       <div className="glass-panel anim-fade-up anim-delay-1 rounded-xl p-6 sm:p-7">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500 text-zinc-950">
-            <Lock className="h-5 w-5" strokeWidth={2.2} />
-          </div>
+          <img
+            src="/logo.png"
+            alt="Logo Smart Disc Lock"
+            className="h-11 w-11 rounded-xl object-contain"
+          />
           <div>
             <h1 className="text-lg font-bold tracking-tight text-zinc-100">
               Smart Disc Lock

@@ -106,7 +106,7 @@ export function DiscLock3D({
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(2.4, 1.5, 6.1);
+    camera.position.set(2.5, 1.55, 7.6);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -114,10 +114,10 @@ export function DiscLock3D({
     controls.enablePan = false;
     controls.enableZoom = false;
     controls.autoRotate = true;
-    controls.autoRotateSpeed = 1.05;
+    controls.autoRotateSpeed = 0.72;
     controls.minPolarAngle = Math.PI * 0.18;
     controls.maxPolarAngle = Math.PI * 0.78;
-    controls.target.set(0.25, 0, 0);
+    controls.target.set(0.15, 0, 0);
 
     const ambientLight = new THREE.AmbientLight(colors.zinc[100], 0.55);
     scene.add(ambientLight);
@@ -153,6 +153,7 @@ export function DiscLock3D({
     const assembly = new THREE.Group();
     assembly.rotation.x = -0.14;
     assembly.rotation.y = -0.22;
+    assembly.scale.setScalar(1.02);
     scene.add(assembly);
 
     const discMat = trackMat(
@@ -342,34 +343,6 @@ export function DiscLock3D({
     lockPin.position.set(1.78, 0, 0);
     lockGroup.add(lockPin);
 
-    const baseRingGeo = track(new THREE.RingGeometry(2.55, 2.6, 72));
-    const baseRingMat = trackMat(
-      new THREE.MeshBasicMaterial({
-        color: colors.zinc[800],
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: 0.85,
-      }),
-    );
-    const baseRing = new THREE.Mesh(baseRingGeo, baseRingMat);
-    baseRing.rotation.x = -Math.PI / 2;
-    baseRing.position.y = -2.42;
-    scene.add(baseRing);
-
-    const glowRingGeo = track(new THREE.RingGeometry(2.15, 2.22, 72));
-    const glowRingMat = trackMat(
-      new THREE.MeshBasicMaterial({
-        color: colors.emerald[500],
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: 0.55,
-      }),
-    );
-    const glowRing = new THREE.Mesh(glowRingGeo, glowRingMat);
-    glowRing.rotation.x = -Math.PI / 2;
-    glowRing.position.y = -2.41;
-    scene.add(glowRing);
-
     const resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
       if (!entry) return;
@@ -404,7 +377,6 @@ export function DiscLock3D({
 
       ledMat.color.lerp(targetColor, 0.065);
       ledMat.emissive.lerp(targetColor, 0.065);
-      glowRingMat.color.lerp(targetColor, 0.065);
       statusPointLight.color.lerp(targetColor, 0.065);
 
       const pulse =

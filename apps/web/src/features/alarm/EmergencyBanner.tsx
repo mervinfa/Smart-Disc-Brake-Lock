@@ -24,10 +24,10 @@ export function EmergencyBanner({
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <AlertTriangle className="h-6 w-6 shrink-0" strokeWidth={2} />
+          <AlertTriangle className="h-6 w-6 shrink-0" strokeWidth={1.75} />
           <div>
-            <p className="text-base font-bold">BAHAYA: Alarm Sedang Berbunyi</p>
-            <p className="font-mono text-xs text-zinc-100/90">
+            <p className="text-base font-bold">BAHAYA: Alarm sedang berbunyi</p>
+            <p className="font-mono text-xs tabular-nums text-zinc-100/90">
               Durasi berjalan: {elapsedSeconds} detik (auto-off 15 detik)
             </p>
           </div>
@@ -39,7 +39,7 @@ export function EmergencyBanner({
           disabled={waiting}
           className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-zinc-950 px-5 text-sm font-bold text-zinc-100 transition hover:bg-zinc-800 disabled:opacity-70"
         >
-          <BellOff className="h-4 w-4" strokeWidth={2} />
+          <BellOff className="h-4 w-4" strokeWidth={1.75} />
           {waiting ? "Menunggu perangkat" : "MATIKAN ALARM"}
         </button>
       </div>

@@ -6,6 +6,9 @@ import { Providers } from "./providers";
 export const metadata: Metadata = {
   title: "Smart Disc Lock | Dekkson IoT Monitor",
   description: "Pemantauan kunci cakram pintar, alarm, dan baterai secara langsung.",
+  icons: {
+    icon: "/logo.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
