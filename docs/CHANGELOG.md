@@ -4,6 +4,13 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 10:12 WIB - Mervin
+
+#### Fixed
+
+- [S] Mengganti 6 renderer WebGL pada `Component3DModel.tsx` menjadi animasi CSS 3D (`preserve-3d`, nol konteks WebGL tambahan) dan menambahkan `renderer.forceContextLoss()` saat cleanup `DiscLock3D.tsx` agar model 3D cakram di hero tidak hilang akibat batas konteks WebGL browser.
+- [S] Memperbaiki area kosong hitam saat scroll dengan menurunkan ambang `IntersectionObserver` (`threshold: 0.01`) pada `ScrollReveal.tsx` dan `ComponentScrollList.tsx`, serta menormalkan tinggi section di `apps/web/src/app/page.tsx`.
+
 ### 2026-12-31 10:09 WIB - Mervin
 
 #### Added

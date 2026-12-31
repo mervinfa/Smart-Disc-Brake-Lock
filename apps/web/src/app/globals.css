@@ -103,6 +103,20 @@ body {
   animation-delay: 560ms;
 }
 
+@keyframes spin3dSlow {
+  0% {
+    transform: rotateX(16deg) rotateY(0deg);
+  }
+  100% {
+    transform: rotateX(16deg) rotateY(360deg);
+  }
+}
+
+.component-3d-spin {
+  animation: spin3dSlow 9s linear infinite;
+  will-change: transform;
+}
+
 .anim-ambient {
   animation: ambientDrift 18s ease-in-out infinite;
   will-change: transform, opacity;
@@ -113,7 +127,8 @@ body {
     scroll-behavior: auto;
   }
   .anim-fade-up,
-  .anim-ambient {
+  .anim-ambient,
+  .component-3d-spin {
     animation: none;
     opacity: 1;
     transform: none;

@@ -30,7 +30,7 @@ export function ComponentScrollList() {
         if (!entry) return;
         setVisible(entry.isIntersecting);
       },
-      { threshold: 0.12 },
+      { threshold: 0.01, rootMargin: "0px 0px -10px 0px" },
     );
 
     observer.observe(el);
@@ -40,8 +40,8 @@ export function ComponentScrollList() {
   return (
     <ul ref={containerRef} className="mt-8 divide-y divide-zinc-800/80 border-y border-zinc-800/80">
       {COMPONENT_ITEMS.map((item, idx) => {
-        const enterDelay = idx * 140;
-        const exitDelay = (COMPONENT_ITEMS.length - 1 - idx) * 85;
+        const enterDelay = idx * 80;
+        const exitDelay = (COMPONENT_ITEMS.length - 1 - idx) * 45;
         return (
           <li
             key={item.name}
@@ -49,8 +49,8 @@ export function ComponentScrollList() {
               transitionDelay: `${visible ? enterDelay : exitDelay}ms`,
               transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
             }}
-            className={`flex flex-col gap-2 px-2 py-3 transition-all duration-[1000ms] will-change-transform hover:bg-zinc-900/40 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-4 ${
-              visible ? "translate-x-0 opacity-100" : "-translate-x-8 opacity-0"
+            className={`flex flex-col gap-2 px-2 py-3 transition-all duration-700 will-change-transform hover:bg-zinc-900/40 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-4 ${
+              visible ? "translate-x-0 opacity-100" : "-translate-x-6 opacity-0"
             }`}
           >
             <div className="flex items-center gap-3 sm:gap-4">

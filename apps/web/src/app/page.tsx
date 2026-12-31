@@ -56,8 +56,8 @@ export default function HomePage() {
         </div>
       </header>
 
-      <main className="lg:snap-y lg:snap-proximity">
-        <section className="mx-auto flex min-h-[calc(100svh-68px)] w-full max-w-6xl items-center px-4 py-8 lg:snap-start lg:py-10">
+      <main>
+        <section className="mx-auto flex min-h-[calc(100svh-68px)] w-full max-w-6xl items-center px-4 py-8 lg:py-10">
           <div className="grid w-full items-center gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="order-2 text-center lg:order-1 lg:col-span-5 lg:text-left">
               <h1 className="anim-fade-up text-3xl font-extrabold leading-tight tracking-tight text-zinc-100 sm:text-5xl">
@@ -99,7 +99,7 @@ export default function HomePage() {
 
         <section
           id="tentang"
-          className="flex min-h-[calc(100svh-68px)] scroll-mt-[68px] items-center border-t border-zinc-800/70 py-16 lg:snap-start lg:py-24"
+          className="scroll-mt-[68px] border-t border-zinc-800/70 py-16 lg:py-24"
         >
           <div className="mx-auto w-full max-w-6xl px-4">
             <ScrollReveal>
@@ -207,7 +207,7 @@ export default function HomePage() {
 
         <section
           id="komponen"
-          className="flex min-h-[calc(100svh-68px)] scroll-mt-[68px] items-center border-t border-zinc-800/70 py-16 lg:snap-start lg:py-20"
+          className="scroll-mt-[68px] border-t border-zinc-800/70 py-16 lg:py-24"
         >
           <div className="mx-auto w-full max-w-6xl px-4">
             <ScrollReveal>
@@ -222,7 +222,7 @@ export default function HomePage() {
 
         <section
           id="tim"
-          className="flex min-h-[calc(100svh-68px)] scroll-mt-[68px] flex-col justify-between border-t border-zinc-800/70 pt-16 lg:snap-start lg:pt-24"
+          className="scroll-mt-[68px] border-t border-zinc-800/70 pt-16 lg:pt-24"
         >
           <div className="mx-auto w-full max-w-6xl px-4">
             <ScrollReveal>

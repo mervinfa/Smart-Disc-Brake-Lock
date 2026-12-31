@@ -29,8 +29,8 @@ export function ScrollReveal({
         setVisible(entry.isIntersecting);
       },
       {
-        threshold: 0.14,
-        rootMargin: "0px 0px -40px 0px",
+        threshold: 0.01,
+        rootMargin: "0px 0px -10px 0px",
       },
     );
 
@@ -40,10 +40,10 @@ export function ScrollReveal({
 
   const hiddenTransform =
     direction === "left"
-      ? "-translate-x-7"
+      ? "-translate-x-5"
       : direction === "right"
-        ? "translate-x-7"
-        : "translate-y-7";
+        ? "translate-x-5"
+        : "translate-y-5";
 
   return (
     <div
@@ -52,7 +52,7 @@ export function ScrollReveal({
         transitionDelay: `${visible ? delayMs : 0}ms`,
         transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
       }}
-      className={`transition-all duration-[1100ms] will-change-transform ${
+      className={`transition-all duration-700 will-change-transform ${
         visible ? "translate-x-0 translate-y-0 opacity-100" : `${hiddenTransform} opacity-0`
       } ${className}`}
     >
