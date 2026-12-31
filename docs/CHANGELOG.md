@@ -4,6 +4,12 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 09:30 WIB - Naufal
+
+#### Added
+
+- [N] Menautkan proyek EAS Build (`@ahmadnaufal14/smart-disc-lock`) pada `apps/mobile/app.json` dan menyelesaikan build APK Android profil `preview` (`com.smartdisclock.app` v0.1.0 build 1).
+
 ### 2026-12-31 08:40 WIB - Naufal
 
 #### Changed
