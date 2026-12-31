@@ -1,7 +1,7 @@
 "use client";
 
 import { colors } from "@smart-disc-lock/shared";
-import { ChevronLeft, ChevronRight, Rotate3d } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play, Rotate3d } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -62,9 +62,11 @@ export function DiscLock3D({
 }: DiscLock3DProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [mode, setMode] = useState<DiscLockVisualMode>(initialMode);
+  const [paused, setPaused] = useState(false);
   const [webglError, setWebglError] = useState(false);
 
   const modeRef = useRef<DiscLockVisualMode>(initialMode);
+  const pausedRef = useRef<boolean>(false);
 
   useEffect(() => {
     setMode(initialMode);
@@ -74,6 +76,10 @@ export function DiscLock3D({
   useEffect(() => {
     modeRef.current = mode;
   }, [mode]);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
 
   const cycleMode = (direction: -1 | 1) => {
     setMode((prev) => {
@@ -364,7 +370,7 @@ export function DiscLock3D({
       const t = clock.getElapsedTime();
       const currentMode = modeRef.current;
 
-      controls.autoRotate = true;
+      controls.autoRotate = !pausedRef.current;
       controls.update();
 
       const hex =
@@ -435,18 +441,31 @@ export function DiscLock3D({
             type="button"
             onClick={() => cycleMode(-1)}
             aria-label="Kondisi kunci sebelumnya"
-            className="absolute left-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-zinc-800/80 bg-zinc-900/50 text-zinc-300 backdrop-blur-md transition duration-300 hover:border-zinc-600 hover:bg-zinc-800/70 hover:text-zinc-100 sm:left-2"
+            className="absolute left-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-zinc-800 bg-zinc-900/80 text-zinc-300 transition duration-300 hover:border-zinc-600 hover:text-zinc-100 sm:left-2"
           >
-            <ChevronLeft className="h-5 w-5" strokeWidth={2} />
+            <ChevronLeft className="h-5 w-5" strokeWidth={1.75} />
           </button>
 
           <button
             type="button"
             onClick={() => cycleMode(1)}
             aria-label="Kondisi kunci berikutnya"
-            className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-zinc-800/80 bg-zinc-900/50 text-zinc-300 backdrop-blur-md transition duration-300 hover:border-zinc-600 hover:bg-zinc-800/70 hover:text-zinc-100 sm:right-2"
+            className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-zinc-800 bg-zinc-900/80 text-zinc-300 transition duration-300 hover:border-zinc-600 hover:text-zinc-100 sm:right-2"
           >
-            <ChevronRight className="h-5 w-5" strokeWidth={2} />
+            <ChevronRight className="h-5 w-5" strokeWidth={1.75} />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setPaused((v) => !v)}
+            aria-label={paused ? "Lanjutkan putaran 3D" : "Jeda putaran 3D"}
+            className="absolute bottom-3 right-2 flex h-11 w-11 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900/80 text-zinc-400 transition duration-300 hover:border-zinc-600 hover:text-zinc-100"
+          >
+            {paused ? (
+              <Play className="h-4 w-4" strokeWidth={1.75} />
+            ) : (
+              <Pause className="h-4 w-4" strokeWidth={1.75} />
+            )}
           </button>
         </>
       )}

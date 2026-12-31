@@ -130,24 +130,21 @@ export function AuthForm({ mode }: AuthFormProps) {
 
   return (
     <div className="relative mx-auto flex min-h-screen w-full max-w-md flex-col justify-center overflow-x-clip px-4 py-10 sm:py-12">
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="anim-ambient absolute left-1/4 top-1/4 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
-        <div className="anim-ambient absolute bottom-1/4 right-1/4 h-64 w-64 rounded-full bg-sky-500/8 blur-3xl [animation-delay:4s]" />
-      </div>
-
       <Link
         href="/"
-        className="anim-fade-up mb-4 inline-flex min-h-[44px] w-fit items-center gap-1.5 text-sm text-zinc-400 transition-colors duration-300 hover:text-zinc-100"
+        className="anim-fade-up mb-4 inline-flex min-h-[44px] w-fit items-center gap-1.5 text-sm text-zinc-400 transition-colors duration-200 hover:text-zinc-100"
       >
         <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
         Kembali ke beranda
       </Link>
 
-      <div className="glass-panel anim-fade-up anim-delay-1 rounded-2xl p-6 sm:p-8">
+      <div className="anim-fade-up anim-delay-1 rounded-xl border border-zinc-800 bg-zinc-900 p-6 sm:p-8">
         <div className="flex items-center gap-3">
           <img
             src="/logo.png"
             alt="Logo Smart Disc Lock"
+            width={40}
+            height={40}
             className="h-10 w-10 rounded-xl object-contain"
           />
           <div>
@@ -203,7 +200,7 @@ export function AuthForm({ mode }: AuthFormProps) {
                 autoComplete="name"
                 placeholder="Masukkan nama lengkap"
                 {...form.register("fullName")}
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-zinc-800 bg-zinc-950/80 px-3.5 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none transition duration-300 focus:border-emerald-500 focus:bg-zinc-950"
+                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 text-sm text-zinc-100 placeholder:text-zinc-500 transition duration-200 focus:border-emerald-500"
               />
               {"fullName" in form.formState.errors && form.formState.errors.fullName && (
                 <p className="mt-1.5 text-xs text-rose-400">
@@ -241,7 +238,7 @@ export function AuthForm({ mode }: AuthFormProps) {
                 autoComplete={isRegister ? "new-password" : "current-password"}
                 placeholder={isRegister ? "Contoh: Kunci@2026" : "Masukkan kata sandi"}
                 {...passwordField}
-                className="min-h-[44px] w-full rounded-xl border border-zinc-800 bg-zinc-950/80 pl-3.5 pr-12 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none transition duration-300 focus:border-emerald-500 focus:bg-zinc-950"
+                className="min-h-[44px] w-full rounded-lg border border-zinc-800 bg-zinc-950 pl-3.5 pr-12 text-sm text-zinc-100 placeholder:text-zinc-500 transition duration-200 focus:border-emerald-500"
               />
               <button
                 type="button"
@@ -315,7 +312,7 @@ export function AuthForm({ mode }: AuthFormProps) {
                               : "scale-95 border-zinc-700 bg-zinc-900"
                           }`}
                         >
-                          {passed && <Check className="h-2.5 w-2.5" strokeWidth={2.5} />}
+                          {passed && <Check className="h-2.5 w-2.5" strokeWidth={1.75} />}
                         </span>
                         <span>{req.label}</span>
                       </li>
