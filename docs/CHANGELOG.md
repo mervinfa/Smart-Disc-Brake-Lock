@@ -4,6 +4,12 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 10:43 WIB - Mervin
+
+#### Changed
+
+- [S] Memperbarui `supabase/seed.sql` (idempoten, otomatis update password jika akun sudah ada) untuk menyediakan 3 akun demo (`demo@smartdisclock.id`, `mervin@smartdisclock.id`, dan `naufal@smartdisclock.id`) dengan password seragam `Smart1234!`.
+
 ### 2026-12-31 10:34 WIB - Mervin
 
 #### Changed
