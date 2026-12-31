@@ -2,7 +2,7 @@
 
 import type { DeviceCommand } from "@smart-disc-lock/shared";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Lock, LogOut, Plus, Radio, Wifi, WifiOff } from "lucide-react";
+import { LogOut, Plus, Radio, Wifi, WifiOff } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -288,9 +288,11 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
 
       <header className="glass-panel anim-fade-up flex flex-col gap-4 rounded-xl p-4 sm:flex-row sm:items-center sm:justify-between">
         <Link href="/" className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500 text-zinc-950">
-            <Lock className="h-5 w-5" strokeWidth={2.2} />
-          </div>
+          <img
+            src="/logo.png"
+            alt="Logo Smart Disc Lock"
+            className="h-11 w-11 rounded-xl object-contain"
+          />
           <div>
             <h1 className="text-lg font-bold tracking-tight text-zinc-100">Smart Disc Lock</h1>
             <p className="font-mono text-xs text-zinc-400">{userEmail}</p>

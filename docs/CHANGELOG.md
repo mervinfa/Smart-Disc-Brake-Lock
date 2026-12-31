@@ -4,6 +4,18 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 08:57 WIB - Mervin
+
+#### Added
+
+- [S] Menambahkan `apps/web/src/components/ComponentScrollList.tsx` dengan animasi `IntersectionObserver` yang memunculkan daftar komponen satu per satu saat di-scroll.
+
+#### Changed
+
+- [S] Mengganti semua logo ikon `Lock` dengan `apps/web/public/logo.png` pada navbar, kartu pratinjau, `/login`, `/register`, `/dashboard`, dan favicon di `layout.tsx`.
+- [S] Mengubah tombol navbar `/` menjadi `Login` (`/login`) dan `Daftar` (`/register`), menghapus kalimat deskripsi di bagian `Komponen perangkat`, dan memperbesar ukuran serta area model 3D agar seimbang dengan teks hero.
+- [M] Memperbesar skala model `DiscLock3D` (`1.02`) dan mendekatkan kamera (`2.5, 1.55, 7.6`).
+
 ### 2026-12-31 08:50 WIB - Mervin
 
 #### Changed

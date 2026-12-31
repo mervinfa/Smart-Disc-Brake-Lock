@@ -106,7 +106,7 @@ export function DiscLock3D({
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(2.8, 1.9, 8.6);
+    camera.position.set(2.5, 1.55, 7.6);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -153,7 +153,7 @@ export function DiscLock3D({
     const assembly = new THREE.Group();
     assembly.rotation.x = -0.14;
     assembly.rotation.y = -0.22;
-    assembly.scale.setScalar(0.88);
+    assembly.scale.setScalar(1.02);
     scene.add(assembly);
 
     const discMat = trackMat(
