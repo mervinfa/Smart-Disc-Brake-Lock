@@ -41,12 +41,11 @@ export function ComponentScrollList() {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
-        }
+        const entry = entries[0];
+        if (!entry) return;
+        setVisible(entry.isIntersecting);
       },
-      { threshold: 0.18 },
+      { threshold: 0.14 },
     );
 
     observer.observe(el);
@@ -55,34 +54,38 @@ export function ComponentScrollList() {
 
   return (
     <ul ref={containerRef} className="mt-8 divide-y divide-zinc-800/80 border-y border-zinc-800/80">
-      {COMPONENT_ITEMS.map((item, idx) => (
-        <li
-          key={item.name}
-          style={{
-            transitionDelay: `${idx * 110}ms`,
-            transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
-          }}
-          className={`flex items-center justify-between gap-4 px-2 py-4 transition-all duration-700 hover:bg-zinc-900/45 sm:px-4 ${
-            visible ? "translate-x-0 opacity-100" : "-translate-x-6 opacity-0"
-          }`}
-        >
-          <div className="flex items-center gap-4">
-            <span className="font-mono text-xs text-zinc-500">
-              {String(idx + 1).padStart(2, "0")}
-            </span>
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900/70 text-emerald-400">
-              <ComponentIcon iconKey={item.iconKey} />
-            </span>
-            <span className="text-sm font-semibold text-zinc-100 sm:text-base">
-              {item.name}
-            </span>
-          </div>
+      {COMPONENT_ITEMS.map((item, idx) => {
+        const enterDelay = idx * 90;
+        const exitDelay = (COMPONENT_ITEMS.length - 1 - idx) * 60;
+        return (
+          <li
+            key={item.name}
+            style={{
+              transitionDelay: `${visible ? enterDelay : exitDelay}ms`,
+              transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+            }}
+            className={`flex items-center justify-between gap-4 px-2 py-4 transition-all duration-700 will-change-transform hover:bg-zinc-900/45 sm:px-4 ${
+              visible ? "translate-x-0 opacity-100" : "-translate-x-7 opacity-0"
+            }`}
+          >
+            <div className="flex items-center gap-4">
+              <span className="font-mono text-xs text-zinc-500">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900/70 text-emerald-400">
+                <ComponentIcon iconKey={item.iconKey} />
+              </span>
+              <span className="text-sm font-semibold text-zinc-100 sm:text-base">
+                {item.name}
+              </span>
+            </div>
 
-          <span className="font-mono text-xs text-zinc-400 sm:text-sm">
-            {item.spec}
-          </span>
-        </li>
-      ))}
+            <span className="font-mono text-xs text-zinc-400 sm:text-sm">
+              {item.spec}
+            </span>
+          </li>
+        );
+      })}
     </ul>
   );
 }

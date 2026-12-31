@@ -4,6 +4,18 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 09:04 WIB - Mervin
+
+#### Added
+
+- [S] Menambahkan `ScrollReveal.tsx` (animasi dua arah: muncul saat scroll turun, hilang saat scroll naik) dan `KineticWordmark.tsx` (wordmark `SmartDiscLock` yang bergerak halus mengikuti posisi scroll).
+
+#### Changed
+
+- [S] Merapikan landing page `/` menjadi lebih minimalis: menghapus `Pratinjau Status Perangkat`, 3 kotak statistik hero, label `Dekkson IoT Monitor / Web dan Android`, serta deskripsi panjang di `Cara kerja`.
+- [S] Memperbaiki kalimat deskripsi hero agar lebih natural dan menambahkan bagian `Tentang alat`.
+- [S] Mengubah `ComponentScrollList.tsx` menjadi animasi scroll dua arah (muncul satu per satu saat turun, menghilang satu per satu saat naik).
+
 ### 2026-12-31 08:57 WIB - Mervin
 
 #### Added
