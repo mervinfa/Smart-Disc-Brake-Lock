@@ -189,7 +189,7 @@ export default function HomePage() {
           </div>
 
           <div className="anim-fade-up anim-delay-2 lg:col-span-6">
-            <DiscLock3D initialMode="locked" heightClassName="h-[360px] sm:h-[420px]" />
+            <DiscLock3D initialMode="locked" heightClassName="h-[400px] sm:h-[460px]" />
           </div>
         </section>
 

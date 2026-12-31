@@ -4,6 +4,12 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 08:44 WIB - Mervin
+
+#### Fixed
+
+- [M] Menjauhkan posisi kamera (`2.8, 1.9, 8.6`), menyesuaikan skala model (`0.88`), dan menambah tinggi kanvas pada landing page agar objek 3D cakram rem, kaliper, gembok, dan cincin dasar tidak terpotong di tepi frame.
+
 ### 2026-12-30 23:57 WIB - Mervin
 
 #### Changed

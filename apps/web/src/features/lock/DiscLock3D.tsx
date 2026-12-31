@@ -106,7 +106,7 @@ export function DiscLock3D({
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(2.4, 1.5, 6.1);
+    camera.position.set(2.8, 1.9, 8.6);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -117,7 +117,7 @@ export function DiscLock3D({
     controls.autoRotateSpeed = 1.05;
     controls.minPolarAngle = Math.PI * 0.18;
     controls.maxPolarAngle = Math.PI * 0.78;
-    controls.target.set(0.25, 0, 0);
+    controls.target.set(0.15, -0.1, 0);
 
     const ambientLight = new THREE.AmbientLight(colors.zinc[100], 0.55);
     scene.add(ambientLight);
@@ -153,6 +153,7 @@ export function DiscLock3D({
     const assembly = new THREE.Group();
     assembly.rotation.x = -0.14;
     assembly.rotation.y = -0.22;
+    assembly.scale.setScalar(0.88);
     scene.add(assembly);
 
     const discMat = trackMat(
