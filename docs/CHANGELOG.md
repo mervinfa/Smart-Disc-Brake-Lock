@@ -4,6 +4,16 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 10:26 WIB - Mervin
+
+#### Fixed
+
+- [M] Menghapus `renderer.forceContextLoss()` dari cleanup `DiscLock3D.tsx` agar model 3D cakram rem tidak hilang saat remount React 19 Strict Mode di `next dev`.
+
+#### Changed
+
+- [M] Merapikan tampilan `/dashboard` (`DashboardClient.tsx`, `LockStatusCard.tsx`, `BatteryCard.tsx`, `AlarmStatusCard.tsx`, dan `SimulationPanel.tsx`) sesuai `unslop` dan `docs/DESIGN.md`: menghapus blob ambient berwarna dan kartu kaca kabur di dashboard, memakai permukaan netral `zinc-900` dengan border hairline `zinc-800`, header sticky rapi, indikator status titik + teks sederhana, ikon Lucide seragam (`18 px`, stroke `1.75`), sentence case, serta `tabular-nums`.
+
 ### 2026-12-31 10:21 WIB - Mervin
 
 #### Fixed
