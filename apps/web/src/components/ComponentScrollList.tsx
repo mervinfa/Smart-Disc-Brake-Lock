@@ -49,21 +49,26 @@ export function ComponentScrollList() {
               transitionDelay: `${visible ? enterDelay : exitDelay}ms`,
               transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
             }}
-            className={`flex items-center justify-between gap-4 px-2 py-3 transition-all duration-[1000ms] will-change-transform hover:bg-zinc-900/40 sm:px-4 ${
+            className={`flex flex-col gap-2 px-2 py-3 transition-all duration-[1000ms] will-change-transform hover:bg-zinc-900/40 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-4 ${
               visible ? "translate-x-0 opacity-100" : "-translate-x-8 opacity-0"
             }`}
           >
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 sm:gap-4">
               <span className="font-mono text-xs text-zinc-500">
                 {String(idx + 1).padStart(2, "0")}
               </span>
               <Component3DModel kind={item.kind} />
-              <span className="text-sm font-semibold text-zinc-100 sm:text-base">
-                {item.name}
-              </span>
+              <div className="flex flex-col">
+                <span className="text-sm font-semibold text-zinc-100 sm:text-base">
+                  {item.name}
+                </span>
+                <span className="font-mono text-[11px] text-zinc-400 sm:hidden">
+                  {item.spec}
+                </span>
+              </div>
             </div>
 
-            <span className="font-mono text-xs text-zinc-400 sm:text-sm">
+            <span className="hidden font-mono text-sm text-zinc-400 sm:inline">
               {item.spec}
             </span>
           </li>

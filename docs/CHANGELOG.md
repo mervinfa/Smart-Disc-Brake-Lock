@@ -4,6 +4,13 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 09:26 WIB - Mervin
+
+#### Changed
+
+- [S] Mengatur setiap bagian landing page (`/`) menjadi halaman penuh (`min-h-[calc(100svh-68px)]` dengan `lg:snap-y lg:snap-proximity`) agar tidak ada bagian berikutnya yang terpotong di tepi layar.
+- [S] Menyempurnakan tampilan mobile (`375 px`): header lebih ringkas, hero menaruh model 3D di atas dengan tombol penuh yang rapi, serta `ComponentScrollList.tsx` menaruh spesifikasi di bawah nama komponen agar tidak berdesakan.
+
 ### 2026-12-31 09:23 WIB - Mervin
 
 #### Changed

@@ -14,13 +14,13 @@ export default function HomePage() {
         <div className="anim-ambient absolute bottom-10 left-1/3 h-80 w-80 rounded-full bg-indigo-600/8 blur-3xl [animation-delay:8s]" />
       </div>
 
-      <header className="sticky top-0 z-20 border-b border-zinc-800/70 bg-zinc-950/65 backdrop-blur-xl">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-90">
+      <header className="sticky top-0 z-20 h-[68px] border-b border-zinc-800/70 bg-zinc-950/70 backdrop-blur-xl">
+        <div className="mx-auto flex h-full w-full max-w-6xl items-center justify-between gap-2 px-4">
+          <Link href="/" className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-90">
             <img
               src="/logo.png"
               alt="Logo Smart Disc Lock"
-              className="h-9 w-9 rounded-lg object-contain"
+              className="h-8 w-8 rounded-lg object-contain sm:h-9 sm:w-9"
             />
             <span className="text-sm font-bold tracking-tight text-zinc-100">
               Smart Disc Lock
@@ -39,16 +39,16 @@ export default function HomePage() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/login"
-              className="inline-flex min-h-[44px] items-center rounded-lg border border-zinc-700/80 bg-zinc-900/60 px-4 text-xs font-semibold text-zinc-100 backdrop-blur-md transition duration-300 hover:border-zinc-500 hover:bg-zinc-800/70 sm:text-sm"
+              className="inline-flex min-h-[40px] items-center rounded-lg border border-zinc-700/80 bg-zinc-900/60 px-3 text-xs font-semibold text-zinc-100 backdrop-blur-md transition duration-300 hover:border-zinc-500 hover:bg-zinc-800/70 sm:min-h-[44px] sm:px-4 sm:text-sm"
             >
               Login
             </Link>
             <Link
               href="/register"
-              className="inline-flex min-h-[44px] items-center rounded-lg bg-emerald-500 px-4 text-xs font-bold text-zinc-950 transition duration-300 hover:bg-emerald-400 sm:text-sm"
+              className="inline-flex min-h-[40px] items-center rounded-lg bg-emerald-500 px-3 text-xs font-bold text-zinc-950 transition duration-300 hover:bg-emerald-400 sm:min-h-[44px] sm:px-4 sm:text-sm"
             >
               Daftar
             </Link>
@@ -56,46 +56,51 @@ export default function HomePage() {
         </div>
       </header>
 
-      <main>
-        <section className="mx-auto grid w-full max-w-6xl items-center gap-8 px-4 pb-16 pt-10 lg:grid-cols-12 lg:pb-24 lg:pt-12">
-          <div className="lg:col-span-5">
-            <h1 className="anim-fade-up text-4xl font-extrabold leading-tight tracking-tight text-zinc-100 sm:text-5xl">
-              Kunci cakram motor yang bisa dipantau dari mana saja
-            </h1>
+      <main className="lg:snap-y lg:snap-proximity">
+        <section className="mx-auto flex min-h-[calc(100svh-68px)] w-full max-w-6xl items-center px-4 py-8 lg:snap-start lg:py-10">
+          <div className="grid w-full items-center gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="order-2 text-center lg:order-1 lg:col-span-5 lg:text-left">
+              <h1 className="anim-fade-up text-3xl font-extrabold leading-tight tracking-tight text-zinc-100 sm:text-5xl">
+                Kunci cakram motor yang bisa dipantau dari mana saja
+              </h1>
 
-            <p className="anim-fade-up anim-delay-1 mt-5 max-w-xl text-base leading-relaxed text-zinc-400">
-              Gembok cakram berbekal alarm getar dan aplikasi pemantau. Cek
-              status kunci, kondisi baterai, dan riwayat kendaraan dari web atau
-              Android.
-            </p>
+              <p className="anim-fade-up anim-delay-1 mx-auto mt-4 max-w-xl text-sm leading-relaxed text-zinc-400 sm:mt-5 sm:text-base lg:mx-0">
+                Gembok cakram berbekal alarm getar dan aplikasi pemantau. Cek
+                status kunci, kondisi baterai, dan riwayat kendaraan dari web atau
+                Android.
+              </p>
 
-            <div className="anim-fade-up anim-delay-2 mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href="/download"
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-emerald-500 px-6 text-sm font-bold text-zinc-950 transition duration-500 hover:-translate-y-0.5 hover:bg-emerald-400"
-              >
-                <Download className="h-4 w-4" strokeWidth={2.2} />
-                Download APK
-              </Link>
-              <Link
-                href="/dashboard"
-                className="glass-panel inline-flex min-h-[48px] items-center gap-2 rounded-lg px-6 text-sm font-semibold text-zinc-100 transition duration-500 hover:-translate-y-0.5 hover:border-emerald-500/70"
-              >
-                Buka aplikasi web
-                <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
-              </Link>
+              <div className="anim-fade-up anim-delay-2 mt-7 flex flex-col items-stretch justify-center gap-3 sm:mt-8 sm:flex-row sm:items-center lg:justify-start">
+                <Link
+                  href="/download"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-emerald-500 px-6 text-sm font-bold text-zinc-950 transition duration-500 hover:-translate-y-0.5 hover:bg-emerald-400"
+                >
+                  <Download className="h-4 w-4" strokeWidth={2.2} />
+                  Download APK
+                </Link>
+                <Link
+                  href="/dashboard"
+                  className="glass-panel inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-6 text-sm font-semibold text-zinc-100 transition duration-500 hover:-translate-y-0.5 hover:border-emerald-500/70"
+                >
+                  Buka aplikasi web
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
+                </Link>
+              </div>
             </div>
-          </div>
 
-          <div className="anim-fade-up anim-delay-2 lg:col-span-7">
-            <DiscLock3D
-              initialMode="locked"
-              heightClassName="h-[460px] sm:h-[520px] lg:h-[560px]"
-            />
+            <div className="anim-fade-up anim-delay-2 order-1 lg:order-2 lg:col-span-7">
+              <DiscLock3D
+                initialMode="locked"
+                heightClassName="h-[300px] sm:h-[440px] lg:h-[560px]"
+              />
+            </div>
           </div>
         </section>
 
-        <section id="tentang" className="border-t border-zinc-800/70 py-24">
+        <section
+          id="tentang"
+          className="flex min-h-[calc(100svh-68px)] scroll-mt-[68px] items-center border-t border-zinc-800/70 py-16 lg:snap-start lg:py-24"
+        >
           <div className="mx-auto w-full max-w-6xl px-4">
             <ScrollReveal>
               <div className="mx-auto max-w-3xl text-center">
@@ -200,7 +205,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="komponen" className="border-t border-zinc-800/70 py-24">
+        <section
+          id="komponen"
+          className="flex min-h-[calc(100svh-68px)] scroll-mt-[68px] items-center border-t border-zinc-800/70 py-16 lg:snap-start lg:py-20"
+        >
           <div className="mx-auto w-full max-w-6xl px-4">
             <ScrollReveal>
               <h2 className="text-2xl font-bold tracking-tight text-zinc-100 sm:text-3xl">
@@ -212,7 +220,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="tim" className="border-t border-zinc-800/70 py-24">
+        <section
+          id="tim"
+          className="flex min-h-[calc(100svh-68px)] scroll-mt-[68px] flex-col justify-between border-t border-zinc-800/70 pt-16 lg:snap-start lg:pt-24"
+        >
           <div className="mx-auto w-full max-w-6xl px-4">
             <ScrollReveal>
               <h2 className="text-2xl font-bold tracking-tight text-zinc-100 sm:text-3xl">
@@ -255,10 +266,9 @@ export default function HomePage() {
               </ScrollReveal>
             </div>
           </div>
-        </section>
-
-        <section className="border-t border-zinc-800/70">
+        <div className="mt-16 border-t border-zinc-800/70">
           <KineticWordmark />
+        </div>
         </section>
       </main>
 
