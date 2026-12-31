@@ -27,6 +27,15 @@ export function BatteryCard({ percent, voltage }: BatteryCardProps) {
         ? "bg-amber-500"
         : "bg-rose-500";
 
+  const labelText =
+    level === "OPTIMAL"
+      ? "Optimal"
+      : level === "CUKUP"
+        ? "Cukup"
+        : level === "BATERAI LEMAH"
+          ? "Baterai lemah"
+          : "Menunggu data";
+
   const Icon =
     level === "BATERAI LEMAH"
       ? BatteryLow
@@ -35,21 +44,14 @@ export function BatteryCard({ percent, voltage }: BatteryCardProps) {
         : Battery;
 
   return (
-    <article className="glass-panel rounded-xl p-5">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-sm font-medium text-zinc-400">Daya baterai</p>
-          <p className="mt-1 font-mono text-xs text-zinc-500">Li-Ion 3.2 V sampai 4.2 V</p>
-        </div>
-        <div
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-zinc-800/80 ${toneClass}`}
-        >
-          <Icon className="h-5 w-5" strokeWidth={1.75} />
-        </div>
+    <article className="flex flex-col justify-between rounded-xl border border-zinc-800 bg-zinc-900 p-5">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm font-medium text-zinc-400">Baterai</p>
+        <Icon className="h-[18px] w-[18px] text-zinc-400" strokeWidth={1.75} />
       </div>
 
       <div className="mt-4 flex items-baseline justify-between gap-2">
-        <span className={`font-mono text-2xl font-bold tabular-nums ${toneClass}`}>
+        <span className="font-mono text-2xl font-medium tabular-nums text-zinc-100">
           {percent === null ? "--" : `${safePercent}%`}
         </span>
         <span className="font-mono text-sm tabular-nums text-zinc-400">
@@ -57,17 +59,17 @@ export function BatteryCard({ percent, voltage }: BatteryCardProps) {
         </span>
       </div>
 
-      <div className="mt-3 h-2 w-full overflow-hidden rounded-sm bg-zinc-800">
+      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-sm bg-zinc-800">
         <div
-          className={`h-full rounded-sm transition-all duration-500 ${barClass}`}
+          className={`h-full rounded-sm transition-all duration-300 ${barClass}`}
           style={{ width: `${Math.min(100, Math.max(0, safePercent))}%` }}
         />
       </div>
 
       <div className="mt-3 flex items-center justify-between gap-2 text-xs">
-        <span className={`font-semibold ${toneClass}`}>{level ?? "MENUNGGU DATA"}</span>
+        <span className={`font-medium ${toneClass}`}>{labelText}</span>
         <span className="font-mono tabular-nums text-zinc-400">
-          {days === null ? "Estimasi: --" : `Estimasi: ${days} hari`}
+          {days === null ? "Estimasi: --" : `Estimasi ${days} hari`}
         </span>
       </div>
     </article>

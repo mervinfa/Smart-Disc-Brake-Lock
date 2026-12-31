@@ -411,7 +411,6 @@ export function DiscLock3D({
       for (const geo of geometries) geo.dispose();
       for (const mat of materials) mat.dispose();
       renderer.dispose();
-      renderer.forceContextLoss();
       container.innerHTML = "";
     };
   }, []);
