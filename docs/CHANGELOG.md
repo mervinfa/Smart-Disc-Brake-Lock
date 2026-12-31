@@ -4,6 +4,16 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 10:09 WIB - Mervin
+
+#### Added
+
+- [S] Memasukkan skill `.agents/skills/unslop/skill.md` ke repositori agar dapat digunakan bersama oleh Mervin dan Naufal.
+
+#### Changed
+
+- [S] Menambahkan `docs/DESIGN.md` dan `.agents/skills/**` ke daftar shared files serta mewajibkan pembacaannya pada `docs/AGENTS.md` bagian 4.
+
 ### 2026-12-31 10:02 WIB - Mervin
 
 #### Changed
