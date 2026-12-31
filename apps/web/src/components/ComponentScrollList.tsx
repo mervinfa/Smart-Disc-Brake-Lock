@@ -18,11 +18,15 @@ const COMPONENT_ITEMS: readonly {
 
 export function ComponentScrollList() {
   const containerRef = useRef<HTMLUListElement | null>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     const el = containerRef.current;
-    if (!el) return;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const rect = el.getBoundingClientRect();
+    const inViewNow = rect.top < window.innerHeight && rect.bottom > 0;
+    setVisible(inViewNow);
 
     const observer = new IntersectionObserver(
       (entries) => {

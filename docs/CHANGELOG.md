@@ -4,6 +4,12 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 10:15 WIB - Mervin
+
+#### Fixed
+
+- [S] Mengubah state awal `ScrollReveal.tsx` dan `ComponentScrollList.tsx` menjadi `visible = true` (SSR-safe) lalu mengevaluasi posisi viewport saat hidrasi client agar konten tidak pernah terjebak hitam (`opacity-0`) ketika chunk client sedang dimuat ulang.
+
 ### 2026-12-31 10:12 WIB - Mervin
 
 #### Fixed
