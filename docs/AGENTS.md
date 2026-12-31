@@ -26,7 +26,7 @@ Uji mengikuti pemilik fitur.
 
 ### 1.2 Shared Files `[S]`
 
-`supabase/migrations/**`, `packages/shared/**`, `apps/web/src/app/layout.tsx`, `apps/web/src/app/globals.css`, `package.json` (semua workspace), `package-lock.json`, `PRD.md`, `TDD.md`, `AGENTS.md`, `CHANGELOG.md`.
+`supabase/migrations/**`, `packages/shared/**`, `apps/web/src/app/layout.tsx`, `apps/web/src/app/globals.css`, `package.json` (semua workspace), `package-lock.json`, `PRD.md`, `TDD.md`, `DESIGN.md`, `AGENTS.md`, `CHANGELOG.md`, `.agents/skills/**`.
 
 Konfigurasi lain di root diperlakukan sebagai shared.
 
@@ -78,14 +78,15 @@ Hanya satu migration terbuka dalam satu waktu. Migration yang sudah diterapkan D
 
 ## 4. Desain
 
-1. DILARANG menambah warna atau font di luar token `PRD.md` bagian 6.
-2. DILARANG hex langsung di komponen. Gunakan token.
-3. Dark mode permanen.
-4. Ikon Lucide dengan stroke seragam, tanpa emoji.
-5. `Inter` untuk UI, `JetBrains Mono` untuk jam, tanggal, ID, tegangan, persentase.
-6. Waktu ditampilkan hanya lewat `formatWib()`.
-7. Setiap daftar dan grafik punya state memuat, kosong, dan galat.
-8. Target sentuh minimal 44 px.
+1. WAJIB membaca `docs/DESIGN.md` dan `.agents/skills/unslop/skill.md` sebelum membuat atau mengubah kode UI.
+2. DILARANG menambah warna atau font di luar token `PRD.md` bagian 6 dan `docs/DESIGN.md`.
+3. DILARANG hex langsung di komponen. Gunakan token.
+4. Dark mode permanen.
+5. Ikon Lucide dengan stroke seragam, tanpa emoji.
+6. `Inter` untuk UI, `JetBrains Mono` untuk jam, tanggal, ID, tegangan, persentase.
+7. Waktu ditampilkan hanya lewat `formatWib()`.
+8. Setiap daftar dan grafik punya state memuat, kosong, dan galat.
+9. Target sentuh minimal 44 px.
 
 ## 5. Kode
 

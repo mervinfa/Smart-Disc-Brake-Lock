@@ -2,14 +2,14 @@
 
 import type { DeviceCommand } from "@smart-disc-lock/shared";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Lock, LogOut, Plus, Radio, Wifi, WifiOff } from "lucide-react";
+import { LogOut, Plus, Wifi, WifiOff } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { AlarmStatusCard, EmergencyBanner, useSirenAudio } from "@/features/alarm";
 import { BatteryCard } from "@/features/battery";
 import { TriggerChart } from "@/features/charts";
-import { LockStatusCard } from "@/features/lock";
+import { DiscLock3D, LockStatusCard } from "@/features/lock";
 import { LogSection } from "@/features/logs";
 import { SimulationPanel, type SimulationState } from "@/features/simulation";
 import { clearRealtimeTokenCache, createRealtimeClient } from "@/lib/realtime";
@@ -265,91 +265,118 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
     });
   }
 
-  const badgeTone =
-    connectionState === "connected"
-      ? "border-sky-500/40 bg-sky-500/15 text-sky-400"
-      : connectionState === "connecting"
-        ? "border-amber-500/40 bg-amber-500/15 text-amber-400"
-        : "border-rose-500/40 bg-rose-600/15 text-rose-400";
+  const badgeDot = simActive
+    ? "bg-indigo-400"
+    : !activeDevice
+      ? "bg-zinc-500"
+      : connectionState === "connected"
+        ? "bg-sky-400"
+        : connectionState === "connecting"
+          ? "bg-amber-400"
+          : "bg-rose-400";
 
-  const badgeLabel =
-    connectionState === "connected"
-      ? "Realtime Terhubung"
-      : connectionState === "connecting"
-        ? "Menghubungkan"
-        : "Realtime Terputus";
+  const badgeLabel = simActive
+    ? "Mode simulasi aktif"
+    : !activeDevice
+      ? "Belum ada perangkat"
+      : connectionState === "connected"
+        ? "Realtime terhubung"
+        : connectionState === "connecting"
+          ? "Menghubungkan"
+          : "Realtime terputus";
 
   return (
-    <div className="mx-auto min-h-screen w-full max-w-6xl space-y-5 px-4 py-6">
-      <header className="flex flex-col gap-4 rounded-xl border border-zinc-800 bg-zinc-900 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-500 text-zinc-950">
-            <Lock className="h-5 w-5" strokeWidth={2} />
-          </div>
-          <div>
-            <h1 className="text-lg font-bold text-zinc-100">Smart Disc Lock</h1>
-            <p className="font-mono text-xs text-zinc-400">{userEmail}</p>
-          </div>
-        </div>
+    <div className="min-h-screen bg-zinc-950 text-zinc-100">
+      <header className="sticky top-0 z-20 border-b border-zinc-800 bg-zinc-950">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <Link href="/" className="flex items-center gap-3">
+            <img
+              src="/logo.png"
+              alt="Logo Smart Disc Lock"
+              className="h-9 w-9 rounded-lg object-contain"
+            />
+            <div>
+              <p className="text-sm font-semibold text-zinc-100">Smart Disc Lock</p>
+              <p className="font-mono text-xs text-zinc-400">{userEmail}</p>
+            </div>
+          </Link>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span
-            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-3 text-xs font-medium ${badgeTone}`}
-          >
-            <Radio className="h-3.5 w-3.5" strokeWidth={2} />
-            {badgeLabel}
-          </span>
-
-          {activeDevice && (
-            <span
-              className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-3 text-xs font-medium ${
-                isOffline
-                  ? "border-rose-500/40 bg-rose-600/15 text-rose-400"
-                  : "border-emerald-500/40 bg-emerald-500/15 text-emerald-400"
-              }`}
+          <nav className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/about"
+              className="inline-flex min-h-[44px] items-center rounded-lg px-3 text-xs font-medium text-zinc-400 transition hover:bg-zinc-900 hover:text-zinc-100"
             >
-              {isOffline ? (
-                <WifiOff className="h-3.5 w-3.5" strokeWidth={2} />
-              ) : (
-                <Wifi className="h-3.5 w-3.5" strokeWidth={2} />
-              )}
-              {isOffline ? "Perangkat Offline" : "Perangkat Online"}
-            </span>
-          )}
-
-          <Link
-            href="/about"
-            className="inline-flex min-h-[44px] items-center rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-xs font-medium text-zinc-400 hover:border-zinc-700 hover:text-zinc-100"
-          >
-            About
-          </Link>
-
-          <Link
-            href="/download"
-            className="inline-flex min-h-[44px] items-center rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-xs font-medium text-zinc-400 hover:border-zinc-700 hover:text-zinc-100"
-          >
-            Download APK
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => setShowRegisterForm((v) => !v)}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 text-xs font-semibold text-zinc-100 hover:border-emerald-500"
-          >
-            <Plus className="h-4 w-4" strokeWidth={2} />
-            Tambah Perangkat
-          </button>
-
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 text-xs font-semibold text-zinc-400 hover:border-rose-500 hover:text-rose-400"
-          >
-            <LogOut className="h-4 w-4" strokeWidth={2} />
-            Keluar
-          </button>
+              Tentang
+            </Link>
+            <Link
+              href="/download"
+              className="inline-flex min-h-[44px] items-center rounded-lg px-3 text-xs font-medium text-zinc-400 transition hover:bg-zinc-900 hover:text-zinc-100"
+            >
+              Unduh APK
+            </Link>
+            <button
+              type="button"
+              onClick={() => setShowRegisterForm((v) => !v)}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 text-xs font-medium text-zinc-100 transition hover:border-zinc-700"
+            >
+              <Plus className="h-4 w-4 text-zinc-400" strokeWidth={1.75} />
+              Perangkat
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 text-xs font-medium text-zinc-400 transition hover:border-zinc-700 hover:text-zinc-100"
+            >
+              <LogOut className="h-4 w-4" strokeWidth={1.75} />
+              Keluar
+            </button>
+          </nav>
         </div>
       </header>
+
+      <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="text-xl font-semibold tracking-tight text-zinc-100">
+              {activeDevice ? activeDevice.device_name : "Dashboard perangkat"}
+            </h1>
+            <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-400">
+              <span className="inline-flex items-center gap-1.5">
+                <span className={`h-2 w-2 rounded-full ${badgeDot}`} />
+                {badgeLabel}
+              </span>
+              {activeDevice && (
+                <span className="inline-flex items-center gap-1.5">
+                  {isOffline ? (
+                    <WifiOff className="h-3.5 w-3.5 text-rose-400" strokeWidth={1.75} />
+                  ) : (
+                    <Wifi className="h-3.5 w-3.5 text-emerald-400" strokeWidth={1.75} />
+                  )}
+                  {isOffline ? "Perangkat offline" : "Perangkat online"}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {devices.length > 1 && (
+            <div className="flex flex-wrap gap-2">
+              {devices.map((device) => (
+                <button
+                  key={device.id}
+                  type="button"
+                  onClick={() => setSelectedId(device.id)}
+                  className={`min-h-[44px] rounded-lg border px-3.5 text-xs font-medium transition ${
+                    activeDevice?.id === device.id
+                      ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-400"
+                      : "border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-700 hover:text-zinc-100"
+                  }`}
+                >
+                  {device.device_name}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
 
       {actionError && (
         <div className="rounded-xl border border-rose-500/40 bg-rose-600/15 px-4 py-3 text-sm text-rose-400">
@@ -371,14 +398,14 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
           <button
             type="button"
             onClick={() => setIssuedKey(null)}
-            className="mt-3 min-h-[44px] rounded-lg border border-amber-500/40 px-4 text-xs font-semibold text-amber-400 hover:bg-amber-500/20"
+            className="mt-3 min-h-[44px] rounded-lg border border-amber-500/40 px-4 text-xs font-semibold text-amber-400 transition hover:bg-amber-500/20"
           >
-            Sudah Disimpan
+            Sudah disimpan
           </button>
         </div>
       )}
 
-      {showRegisterForm && (
+      {showRegisterForm && !simActive && (
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -418,56 +445,50 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
         onSilence={handleSilence}
       />
 
-      {devices.length > 1 && (
-        <div className="flex flex-wrap gap-2">
-          {devices.map((device) => (
-            <button
-              key={device.id}
-              type="button"
-              onClick={() => setSelectedId(device.id)}
-              className={`min-h-[44px] rounded-lg border px-4 text-sm font-medium transition ${
-                activeDevice?.id === device.id
-                  ? "border-emerald-500 bg-emerald-500/15 text-emerald-400"
-                  : "border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-700"
-              }`}
-            >
-              {device.device_name}
-            </button>
-          ))}
-        </div>
-      )}
-
       {!activeDevice && !simActive ? (
         <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-6 text-center">
           <p className="text-base font-semibold text-zinc-100">Belum ada perangkat terdaftar</p>
           <p className="mt-1 text-sm text-zinc-400">
-            Daftarkan perangkat Smart Disc Lock atau aktifkan Mode Simulasi untuk mencoba antarmuka.
+            Daftarkan perangkat Smart Disc Lock atau aktifkan mode simulasi untuk mencoba antarmuka.
           </p>
         </section>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-3">
-          <LockStatusCard
-            isLocked={displayedLocked}
-            isOffline={isOffline}
-            updatedAt={activeDevice?.updated_at ?? null}
-          />
-          <AlarmStatusCard
-            isAlarmActive={displayedAlarm}
-            isProtectionEnabled={displayedProtection}
-            waitingCommand={waitingCommand}
-            audioEnabled={siren.enabled}
-            isTestingAudio={siren.isTesting}
-            lastAlarmAt={summaryQuery.data?.lastAlarmAt ?? null}
-            lastAlarmOffAt={summaryQuery.data?.lastAlarmOffAt ?? null}
-            lastDurationSeconds={summaryQuery.data?.lastDurationSeconds ?? null}
-            onToggleProtection={handleToggleProtection}
-            onToggleAudio={siren.toggleEnabled}
-            onTestSound={siren.playTest}
-          />
-          <BatteryCard
-            percent={displayedBatteryPercent}
-            voltage={displayedBatteryVoltage}
-          />
+        <div className="grid items-center gap-6 lg:grid-cols-12">
+          <div className="flex items-center justify-center lg:col-span-5">
+            <DiscLock3D
+              initialMode={
+                displayedAlarm ? "alarm" : displayedLocked ? "locked" : "unlocked"
+              }
+              showControls={false}
+              heightClassName="h-[300px] sm:h-[360px]"
+            />
+          </div>
+          <div className="grid gap-4 lg:col-span-7">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <LockStatusCard
+                isLocked={displayedLocked}
+                isOffline={isOffline}
+                updatedAt={activeDevice?.updated_at ?? null}
+              />
+              <BatteryCard
+                percent={displayedBatteryPercent}
+                voltage={displayedBatteryVoltage}
+              />
+            </div>
+            <AlarmStatusCard
+              isAlarmActive={displayedAlarm}
+              isProtectionEnabled={displayedProtection}
+              waitingCommand={waitingCommand}
+              audioEnabled={siren.enabled}
+              isTestingAudio={siren.isTesting}
+              lastAlarmAt={summaryQuery.data?.lastAlarmAt ?? null}
+              lastAlarmOffAt={summaryQuery.data?.lastAlarmOffAt ?? null}
+              lastDurationSeconds={summaryQuery.data?.lastDurationSeconds ?? null}
+              onToggleProtection={handleToggleProtection}
+              onToggleAudio={siren.toggleEnabled}
+              onTestSound={siren.playTest}
+            />
+          </div>
         </div>
       )}
 
@@ -496,6 +517,7 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
           <LogSection deviceId={activeDevice.id} />
         </div>
       )}
+      </main>
     </div>
   );
 }
