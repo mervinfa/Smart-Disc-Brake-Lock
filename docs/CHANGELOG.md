@@ -4,6 +4,13 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 10:02 WIB - Mervin
+
+#### Changed
+
+- [M] Menyelaraskan `EmergencyBanner.tsx`, `SimulationPanel.tsx`, dan `DashboardClient.tsx` sesuai `docs/DESIGN.md`: `tabular-nums`, sentence case, stroke ikon `1.75`, dan permukaan kaca `.glass-panel`.
+- [N] Menyamakan validasi kekuatan kata sandi pada `apps/mobile/src/features/auth/schemas.ts` (minimal 8 karakter, minimal 1 huruf kapital, dan minimal 1 simbol) agar seragam dengan pendaftaran web.
+
 ### 2026-12-31 09:54 WIB - Mervin
 
 #### Added

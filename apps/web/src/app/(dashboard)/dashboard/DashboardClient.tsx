@@ -303,7 +303,7 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
           <span
             className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-3 text-xs font-medium ${badgeTone}`}
           >
-            <Radio className="h-3.5 w-3.5" strokeWidth={2} />
+            <Radio className="h-3.5 w-3.5" strokeWidth={1.75} />
             {badgeLabel}
           </span>
 
@@ -316,43 +316,43 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
               }`}
             >
               {isOffline ? (
-                <WifiOff className="h-3.5 w-3.5" strokeWidth={2} />
+                <WifiOff className="h-3.5 w-3.5" strokeWidth={1.75} />
               ) : (
-                <Wifi className="h-3.5 w-3.5" strokeWidth={2} />
+                <Wifi className="h-3.5 w-3.5" strokeWidth={1.75} />
               )}
-              {isOffline ? "Perangkat Offline" : "Perangkat Online"}
+              {isOffline ? "Perangkat offline" : "Perangkat online"}
             </span>
           )}
 
           <Link
             href="/about"
-            className="inline-flex min-h-[44px] items-center rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-xs font-medium text-zinc-400 hover:border-zinc-700 hover:text-zinc-100"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-zinc-800 bg-zinc-950/70 px-3 text-xs font-medium text-zinc-400 transition hover:border-zinc-700 hover:text-zinc-100"
           >
-            About
+            Tentang
           </Link>
 
           <Link
             href="/download"
-            className="inline-flex min-h-[44px] items-center rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-xs font-medium text-zinc-400 hover:border-zinc-700 hover:text-zinc-100"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-zinc-800 bg-zinc-950/70 px-3 text-xs font-medium text-zinc-400 transition hover:border-zinc-700 hover:text-zinc-100"
           >
-            Download APK
+            Unduh APK
           </Link>
 
           <button
             type="button"
             onClick={() => setShowRegisterForm((v) => !v)}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 text-xs font-semibold text-zinc-100 hover:border-emerald-500"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800/80 px-3 text-xs font-semibold text-zinc-100 transition hover:border-emerald-500"
           >
-            <Plus className="h-4 w-4" strokeWidth={2} />
-            Tambah Perangkat
+            <Plus className="h-4 w-4" strokeWidth={1.75} />
+            Tambah perangkat
           </button>
 
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 text-xs font-semibold text-zinc-400 hover:border-rose-500 hover:text-rose-400"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800/80 px-3 text-xs font-semibold text-zinc-400 transition hover:border-rose-500 hover:text-rose-400"
           >
-            <LogOut className="h-4 w-4" strokeWidth={2} />
+            <LogOut className="h-4 w-4" strokeWidth={1.75} />
             Keluar
           </button>
         </div>
@@ -378,9 +378,9 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
           <button
             type="button"
             onClick={() => setIssuedKey(null)}
-            className="mt-3 min-h-[44px] rounded-lg border border-amber-500/40 px-4 text-xs font-semibold text-amber-400 hover:bg-amber-500/20"
+            className="mt-3 min-h-[44px] rounded-lg border border-amber-500/40 px-4 text-xs font-semibold text-amber-400 transition hover:bg-amber-500/20"
           >
-            Sudah Disimpan
+            Sudah disimpan
           </button>
         </div>
       )}
@@ -392,7 +392,7 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
             if (!newDeviceName.trim()) return;
             registerMutation.mutate(newDeviceName.trim());
           }}
-          className="flex flex-col gap-3 rounded-xl border border-zinc-800 bg-zinc-900 p-4 sm:flex-row sm:items-end"
+          className="glass-panel flex flex-col gap-3 rounded-xl p-4 sm:flex-row sm:items-end"
         >
           <div className="flex-1">
             <label htmlFor="deviceName" className="block text-xs font-medium text-zinc-400">
@@ -445,10 +445,10 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
       )}
 
       {!activeDevice && !simActive ? (
-        <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-6 text-center">
+        <section className="glass-panel rounded-xl p-6 text-center">
           <p className="text-base font-semibold text-zinc-100">Belum ada perangkat terdaftar</p>
           <p className="mt-1 text-sm text-zinc-400">
-            Daftarkan perangkat Smart Disc Lock atau aktifkan Mode Simulasi untuk mencoba antarmuka.
+            Daftarkan perangkat Smart Disc Lock atau aktifkan mode simulasi untuk mencoba antarmuka.
           </p>
         </section>
       ) : (
