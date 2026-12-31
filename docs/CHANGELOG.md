@@ -4,6 +4,18 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 08:40 WIB - Naufal
+
+#### Changed
+
+- [N] Menyelaraskan dependensi `apps/mobile/package.json` ke Expo SDK 58 (`expo@~58.1.5`, `expo-router@~58.1.2`, `react@^19.3.0`, `react-native@0.88.2`, `lucide-react-native@^1.97.0`) agar serasi dengan Metro `0.88.2`, NativeWind `4.2.7`, dan React 19 di monorepo serta lolos `expo export --platform android`.
+- [N] Menyelaraskan validasi kata sandi pendaftaran mobile (`apps/mobile/src/features/auth/schemas.ts` dan `RegisterForm.tsx`) dengan aturan web (minimal 8 karakter, 1 huruf kapital, dan 1 simbol beserta indikator langsung).
+
+#### Fixed
+
+- [N] Memperbaiki 4 ketidakcocokan tipe TypeScript React Native 0.88 / Expo 58 pada `app/_layout.tsx`, `LoginForm.tsx`, `RegisterForm.tsx`, dan `LogListScreen.tsx` sehingga `npm run typecheck` di seluruh monorepo hijau.
+- [S] Menyinkronkan `package-lock.json` dengan pembaruan dependensi `apps/mobile` dan `apps/web` hasil merge `origin/main` dan `origin/develop`.
+
 ### 2026-12-30 23:57 WIB - Mervin
 
 #### Changed

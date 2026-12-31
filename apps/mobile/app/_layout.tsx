@@ -86,7 +86,7 @@ export default function RootLayout() {
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <SelectedDeviceProvider>
-            <StatusBar style="light" backgroundColor={colors.zinc[950]} />
+            <StatusBar style="light" />
             <AuthGate />
           </SelectedDeviceProvider>
         </AuthProvider>

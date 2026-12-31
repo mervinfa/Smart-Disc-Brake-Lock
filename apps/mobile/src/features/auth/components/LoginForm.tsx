@@ -119,7 +119,9 @@ export function LoginForm() {
         </View>
 
         <Pressable
-          onPress={handleSubmit(onSubmit)}
+          onPress={() => {
+            void handleSubmit(onSubmit)();
+          }}
           disabled={isSubmitting}
           className="min-h-[48px] flex-row items-center justify-center rounded-xl bg-emerald-500 px-4 active:opacity-90 disabled:opacity-60"
         >

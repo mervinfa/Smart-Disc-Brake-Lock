@@ -271,7 +271,7 @@ export function LogListScreen() {
                 </Text>
               )}
             </Pressable>
-          ) : null
+          ) : undefined
         }
       />
     </View>
