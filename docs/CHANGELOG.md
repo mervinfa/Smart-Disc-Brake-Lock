@@ -4,6 +4,12 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 10:21 WIB - Mervin
+
+#### Fixed
+
+- [M] Memperbaiki alur pendaftaran dan login pada `AuthForm.tsx`, `/api/auth/login`, dan `/api/auth/register`: melacak input kata sandi secara langsung lewat `onChange` + bar kekuatan kata sandi 3 tahap, menambahkan peringatan galat (`rose`) dan notifikasi berhasil (`emerald`), menangani kondisi verifikasi email (`needsEmailConfirmation`) dan `try/catch` error server/jaringan, serta memperhalus animasi dan salinan teks.
+
 ### 2026-12-31 10:15 WIB - Mervin
 
 #### Fixed
