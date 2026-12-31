@@ -105,20 +105,20 @@ export function AlarmStatusCard({
 
       <dl className="mt-5 grid gap-3 border-t border-zinc-800 pt-4 text-xs sm:grid-cols-3">
         <div>
-          <dt className="text-zinc-500">Terakhir nyala</dt>
-          <dd className="mt-1 font-mono tabular-nums text-zinc-400">
+          <dt className="text-zinc-400">Terakhir nyala</dt>
+          <dd className="mt-1 font-mono tabular-nums text-zinc-100">
             {lastAlarmAt ? formatWib(lastAlarmAt) : "--"}
           </dd>
         </div>
         <div>
-          <dt className="text-zinc-500">Terakhir mati</dt>
-          <dd className="mt-1 font-mono tabular-nums text-zinc-400">
+          <dt className="text-zinc-400">Terakhir mati</dt>
+          <dd className="mt-1 font-mono tabular-nums text-zinc-100">
             {lastAlarmOffAt ? formatWib(lastAlarmOffAt) : "--"}
           </dd>
         </div>
         <div>
-          <dt className="text-zinc-500">Durasi terakhir</dt>
-          <dd className="mt-1 font-mono tabular-nums text-zinc-400">
+          <dt className="text-zinc-400">Durasi terakhir</dt>
+          <dd className="mt-1 font-mono tabular-nums text-zinc-100">
             {lastDurationSeconds !== null ? `${lastDurationSeconds} detik` : "--"}
           </dd>
         </div>

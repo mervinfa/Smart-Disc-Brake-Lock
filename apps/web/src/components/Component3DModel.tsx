@@ -18,7 +18,7 @@ export function Component3DModel({ kind }: Component3DModelProps) {
       aria-hidden="true"
       className="flex h-[72px] w-[72px] shrink-0 items-center justify-center [perspective:420px]"
     >
-      <div className="component-3d-spin relative h-12 w-12 [transform-style:preserve-3d]">
+      <div className="component-3d-spin relative h-12 w-12 [transform-style:preserve-3d] hover:[animation-play-state:paused]">
         {kind === "esp32" && (
           <>
             <div className="absolute inset-x-0.5 inset-y-2 rounded-md border border-zinc-700 bg-zinc-900 shadow-inner [transform:translateZ(6px)]">

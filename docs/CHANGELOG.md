@@ -4,6 +4,12 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 11:48 WIB - Mervin
+
+#### Changed
+
+- [S] Menyelesaikan seluruh 12 temuan audit `anti-slop/audit-001-2026-12-31.md`: menambahkan `width`/`height` eksplisit pada logo `<img>`, aturan base `cursor: pointer` / `cursor: not-allowed` dan `:focus-visible` di `globals.css`, kontrol pause pada `DiscLock3D.tsx` dan hover-pause pada `Component3DModel.tsx`, menaikkan target sentuh mobile navbar ke `44 px`, menghapus orb cahaya blur berwarna serta `backdrop-blur` berlebih, menghapus `ArrowUpRight` berulang, menyeragamkan stroke ikon Lucide (`1.75`), menaikkan kontras label ke `zinc-400`, memvariasikan ritme seksi `/`, dan menambahkan baris `Dial` serta alasan keputusan visual di `docs/DESIGN.md`.
+
 ### 2026-12-31 10:43 WIB - Mervin
 
 #### Changed

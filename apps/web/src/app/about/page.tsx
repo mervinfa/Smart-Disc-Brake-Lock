@@ -94,7 +94,9 @@ export default function AboutPage() {
             <img
               src="/logo.png"
               alt="Logo Smart Disc Lock"
-              className="h-8 w-8 rounded-lg object-contain sm:h-9 sm:w-9"
+              width={36}
+              height={36}
+              className="h-9 w-9 rounded-lg object-contain"
             />
             <span className="text-sm font-bold tracking-tight text-zinc-100">
               Smart Disc Lock
@@ -104,19 +106,19 @@ export default function AboutPage() {
           <nav aria-label="Navigasi publik" className="flex items-center gap-2">
             <Link
               href="/about"
-              className="inline-flex min-h-[40px] items-center rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 text-xs font-semibold text-emerald-400 sm:min-h-[44px] sm:px-4 sm:text-sm"
+              className="inline-flex min-h-[44px] items-center rounded-lg border border-zinc-700 bg-zinc-900 px-3 text-xs font-medium text-zinc-100 sm:px-4 sm:text-sm"
             >
               Tentang
             </Link>
             <Link
               href="/download"
-              className="inline-flex min-h-[40px] items-center rounded-lg border border-zinc-800 bg-zinc-900/60 px-3 text-xs font-medium text-zinc-100 transition hover:border-zinc-700 sm:min-h-[44px] sm:px-4 sm:text-sm"
+              className="inline-flex min-h-[44px] items-center rounded-lg px-3 text-xs font-medium text-zinc-400 transition hover:bg-zinc-900 hover:text-zinc-100 sm:px-4 sm:text-sm"
             >
               Unduh APK
             </Link>
             <Link
               href="/dashboard"
-              className="inline-flex min-h-[40px] items-center rounded-lg bg-emerald-500 px-3 text-xs font-bold text-zinc-950 transition hover:bg-emerald-400 sm:min-h-[44px] sm:px-4 sm:text-sm"
+              className="inline-flex min-h-[44px] items-center rounded-lg bg-emerald-500 px-3 text-xs font-semibold text-zinc-950 transition hover:bg-emerald-400 sm:px-4 sm:text-sm"
             >
               Dashboard
             </Link>

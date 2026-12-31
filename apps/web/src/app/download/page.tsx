@@ -62,7 +62,9 @@ export default function DownloadPage() {
             <img
               src="/logo.png"
               alt="Logo Smart Disc Lock"
-              className="h-8 w-8 rounded-lg object-contain sm:h-9 sm:w-9"
+              width={36}
+              height={36}
+              className="h-9 w-9 rounded-lg object-contain"
             />
             <span className="text-sm font-bold tracking-tight text-zinc-100">
               Smart Disc Lock
@@ -72,19 +74,19 @@ export default function DownloadPage() {
           <nav aria-label="Navigasi publik" className="flex items-center gap-2">
             <Link
               href="/about"
-              className="inline-flex min-h-[40px] items-center rounded-lg px-3 text-xs font-medium text-zinc-400 transition hover:bg-zinc-900 hover:text-zinc-100 sm:min-h-[44px] sm:px-4 sm:text-sm"
+              className="inline-flex min-h-[44px] items-center rounded-lg px-3 text-xs font-medium text-zinc-400 transition hover:bg-zinc-900 hover:text-zinc-100 sm:px-4 sm:text-sm"
             >
               Tentang
             </Link>
             <Link
               href="/download"
-              className="inline-flex min-h-[40px] items-center rounded-lg border border-zinc-700 bg-zinc-900 px-3 text-xs font-medium text-zinc-100 sm:min-h-[44px] sm:px-4 sm:text-sm"
+              className="inline-flex min-h-[44px] items-center rounded-lg border border-zinc-700 bg-zinc-900 px-3 text-xs font-medium text-zinc-100 sm:px-4 sm:text-sm"
             >
               Unduh APK
             </Link>
             <Link
               href="/dashboard"
-              className="inline-flex min-h-[40px] items-center rounded-lg bg-emerald-500 px-3 text-xs font-semibold text-zinc-950 transition hover:bg-emerald-400 sm:min-h-[44px] sm:px-4 sm:text-sm"
+              className="inline-flex min-h-[44px] items-center rounded-lg bg-emerald-500 px-3 text-xs font-semibold text-zinc-950 transition hover:bg-emerald-400 sm:px-4 sm:text-sm"
             >
               Dashboard
             </Link>
@@ -110,19 +112,19 @@ export default function DownloadPage() {
 
           <div className="anim-fade-up anim-delay-2 mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="smooth-card rounded-lg border border-zinc-800 bg-zinc-950 p-4">
-              <p className="text-xs text-zinc-500">Versi aplikasi</p>
+              <p className="text-xs text-zinc-400">Versi aplikasi</p>
               <p className="mt-1 font-mono text-base font-medium tabular-nums text-zinc-100">
                 v0.1.0
               </p>
             </div>
             <div className="smooth-card rounded-lg border border-zinc-800 bg-zinc-950 p-4">
-              <p className="text-xs text-zinc-500">Profil build</p>
+              <p className="text-xs text-zinc-400">Profil build</p>
               <p className="mt-1 font-mono text-base font-medium text-emerald-400">
                 EAS Preview APK
               </p>
             </div>
             <div className="smooth-card rounded-lg border border-zinc-800 bg-zinc-950 p-4">
-              <p className="text-xs text-zinc-500">Platform</p>
+              <p className="text-xs text-zinc-400">Platform</p>
               <p className="mt-1 font-mono text-base font-medium tabular-nums text-zinc-100">
                 Android 8.0+
               </p>

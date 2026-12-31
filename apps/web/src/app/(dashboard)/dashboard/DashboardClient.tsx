@@ -293,6 +293,8 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
             <img
               src="/logo.png"
               alt="Logo Smart Disc Lock"
+              width={36}
+              height={36}
               className="h-9 w-9 rounded-lg object-contain"
             />
             <div>
@@ -425,7 +427,7 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
               placeholder="Contoh: Motor Kampus"
               value={newDeviceName}
               onChange={(e) => setNewDeviceName(e.target.value)}
-              className="mt-1.5 min-h-[44px] w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-sm text-zinc-100 outline-none focus:border-emerald-500"
+              className="mt-1.5 min-h-[44px] w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-sm text-zinc-100 transition focus:border-emerald-500"
             />
           </div>
           <button
