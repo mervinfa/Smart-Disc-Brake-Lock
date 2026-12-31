@@ -4,6 +4,19 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 09:16 WIB - Mervin
+
+#### Added
+
+- [S] Menambahkan `Component3DModel.tsx` (model 3D mini Three.js untuk `ESP32`, `Limit Switch`, `SW-420`, `Sirine`, `Baterai Li-Ion`, dan `Database & Akses`).
+
+#### Changed
+
+- [S] Menggabungkan bagian `Tentang alat` dan `Tampilan aplikasi` dengan slot screenshot siap ganti (`public/screenshots/web-dashboard.png` dan `public/screenshots/mobile-app.png`) beserta penjelasan fitur masing-masing.
+- [S] Mengganti judul dan deskripsi hero menjadi lebih natural tanpa menekankan offline/online.
+- [S] Mengganti ikon Lucide pada `ComponentScrollList.tsx` dengan model 3D berputar halus.
+- [S] Memperlambat seluruh durasi animasi (`ScrollReveal`, `ComponentScrollList`, `KineticWordmark`, `DiscLock3D`, dan `globals.css`) agar lebih tenang dan estetik.
+
 ### 2026-12-31 09:09 WIB - Mervin
 
 #### Changed

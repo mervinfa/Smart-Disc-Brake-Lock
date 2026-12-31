@@ -114,7 +114,7 @@ export function DiscLock3D({
     controls.enablePan = false;
     controls.enableZoom = false;
     controls.autoRotate = true;
-    controls.autoRotateSpeed = 1.05;
+    controls.autoRotateSpeed = 0.72;
     controls.minPolarAngle = Math.PI * 0.18;
     controls.maxPolarAngle = Math.PI * 0.78;
     controls.target.set(0.15, 0, 0);

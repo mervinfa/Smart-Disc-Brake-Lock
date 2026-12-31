@@ -52,7 +52,7 @@ export function ScrollReveal({
         transitionDelay: `${visible ? delayMs : 0}ms`,
         transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
       }}
-      className={`transition-all duration-700 will-change-transform ${
+      className={`transition-all duration-[1100ms] will-change-transform ${
         visible ? "translate-x-0 translate-y-0 opacity-100" : `${hiddenTransform} opacity-0`
       } ${className}`}
     >

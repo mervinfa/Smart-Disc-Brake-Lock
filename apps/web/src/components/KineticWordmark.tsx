@@ -58,7 +58,7 @@ export function KineticWordmark() {
               style={{
                 transform: `translate3d(0, ${translateY}px, 0) rotate(${rotate}deg)`,
                 opacity,
-                transition: "transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease",
+                transition: "transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease",
               }}
               className="inline-block text-[10vw] leading-none will-change-transform sm:text-[9vw] lg:text-[8.5vw]"
             >
