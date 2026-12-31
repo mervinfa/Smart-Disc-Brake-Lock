@@ -36,7 +36,7 @@ export function LockStatusCard({ isLocked, isOffline, updatedAt }: LockStatusCar
       </div>
 
       <p className="mt-3 font-mono text-xs tabular-nums text-zinc-400">
-        {updatedAt ? formatWib(updatedAt) : "Belum ada data"}
+        {updatedAt ? formatWib(updatedAt) : "Limit switch Pin 14"}
       </p>
     </article>
   );

@@ -4,6 +4,12 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 10:32 WIB - Mervin
+
+#### Changed
+
+- [M] Menyederhanakan chrome `/dashboard` (`AlarmStatusCard.tsx`, `SimulationPanel.tsx`, `LockStatusCard.tsx`, dan `DashboardClient.tsx`) sesuai `unslop`: menyeragamkan tombol menjadi netral `zinc-950` dengan titik indikator kecil, menyembunyikan form registrasi perangkat saat simulasi aktif, menampilkan status `Mode simulasi aktif` atau `Belum ada perangkat` secara akurat, merapikan slider baterai agar sejajar dengan tombol (`min-h-[48px]`), dan menengahkan model 3D terhadap tumpukan kartu.
+
 ### 2026-12-31 10:26 WIB - Mervin
 
 #### Fixed
