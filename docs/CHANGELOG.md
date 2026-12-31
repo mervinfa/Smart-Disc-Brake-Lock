@@ -4,6 +4,30 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-30 23:32 WIB - Mervin
+
+#### Changed
+
+- [S] Mengganti redirect halaman utama `/` (`apps/web/src/app/page.tsx`) menjadi landing page publik berisi ringkasan produk, pratinjau dashboard, cara kerja, komponen perangkat, tim, serta tombol arah ke `Download APK` (`/download`) dan `Buka aplikasi web` (`/dashboard`).
+
+### 2026-12-30 22:48 WIB - Mervin
+
+#### Fixed
+
+- [S] Mengganti pemuatan font `next/font/google` pada `apps/web/src/app/layout.tsx` dengan stylesheet Google Fonts (`Inter` dan `JetBrains Mono`) serta variabel `--font-inter` dan `--font-jetbrains` di `apps/web/src/app/globals.css` untuk mengatasi error build Vercel `TypeError: Cannot read properties of null (reading '1')` di Next.js 15.5.
+
+### 2026-12-30 22:43 WIB - Mervin
+
+#### Fixed
+
+- [S] Mengecualikan folder `tests` pada `apps/web/tsconfig.json` agar `next build` di Vercel tidak gagal karena `tests/e2e/logs/logs.e2e.ts` mengimpor `@playwright/test` yang belum terpasang.
+
+### 2026-12-30 22:20 WIB - Mervin
+
+#### Fixed
+
+- [M] Memperbaiki `.github/workflows/auto-pr-develop.yml` dengan `set -euo pipefail`, membandingkan `origin/develop..HEAD`, dan menghapus `|| true` yang sebelumnya menyembunyikan kegagalan `gh pr create` sehingga status tampak hijau meski PR tidak terbuat.
+
 ### 2026-12-30 22:10 WIB - Naufal
 
 #### Changed
@@ -15,30 +39,17 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 - [N] Memperbaiki `typecheck` `@smart-disc-lock/mobile` pasca-integrasi monorepo dengan menambahkan augmentasi tipe `className` NativeWind di `apps/mobile/nativewind-env.d.ts` dan mengarahkan resolusi `@types/react` React 18 di `apps/mobile/tsconfig.json`.
 
+### 2026-12-30 21:56 WIB - Mervin
+
+#### Fixed
+
+- [S] Menghapus duplikasi blok entri `2026-12-30 21:36 WIB - Mervin` di `docs/CHANGELOG.md` dan menguji alur auto-PR serta auto-merge ke `develop` setelah sinkronisasi dari `origin/main` (`be223f6`).
+
 ### 2026-12-30 21:41 WIB - Mervin
 
 #### Changed
 
 - [S] Menambahkan aturan wajib `CHANGELOG.md` anti-konflik (format heading tanggal, jam WIB, dan nama developer) pada `docs/AGENTS.md` bagian 1.4 dan `docs/TDD.md` bagian 11.
-
-### 2026-12-30 21:36 WIB - Mervin
-
-#### Added
-
-- [M] Workflow GitHub Actions `pr-base-guard.yml` (blokir PR dari `mervin`/`naufal` ke `main`), `auto-pr-develop.yml` (auto-PR dan auto-merge ke `develop`), serta template PR.
-- [M] Endpoint `GET /api/devices/[id]/summary` untuk ringkasan alarm terakhir (FR-21: `lastAlarmAt`, `lastAlarmOffAt`, `lastDurationSeconds`).
-- [M] Uji unit `packages/shared/src/__tests__/mervin.test.ts` (`U-DEV-01`, `U-BAT-01`).
-- [S] Dependensi `recharts` pada `apps/web/package.json` untuk grafik trigger.
-
-#### Changed
-
-- [M] `requireUser()` di `apps/web/src/lib/supabase.ts` diubah mengembalikan `User | null` agar selaras dengan pemanggilan `/api/logs` dan `/api/logs/series`.
-- [M] `DashboardClient.tsx` dihubungkan ke `/api/devices/[id]/summary`, invalidasi Realtime `["trigger-series", deviceId]` dan `["alarm-summary", deviceId]`, serta tautan navigasi `/about` dan `/download`.
-- [M] Mengintegrasikan `origin/develop` (PR #1 Naufal) ke branch `mervin` dan menghapus berkas stub `TriggerChart.tsx` dan `LogSection.tsx`.
-
-#### Fixed
-
-- [M] Menambahkan tipe eksplisit `CookieOptions` pada callback `setAll` di `apps/web/src/lib/supabase.ts` dan `apps/web/src/middleware.ts` untuk memperbaiki error TypeScript `TS7006`.
 
 ### 2026-12-30 21:36 WIB - Mervin
 

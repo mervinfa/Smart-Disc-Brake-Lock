@@ -25,35 +25,31 @@ jobs:
       - name: Pastikan branch punya commit baru dibanding develop
         id: check
         run: |
+          set -euo pipefail
           git fetch origin develop
-          COUNT=$(git rev-list --count "origin/develop..origin/${HEAD_BRANCH}")
+          COUNT=$(git rev-list --count "origin/develop..HEAD")
           echo "ahead=${COUNT}" >> "$GITHUB_OUTPUT"
           echo "Branch ${HEAD_BRANCH} unggul ${COUNT} commit dari develop."
 
       - name: Buat atau ambil PR ke develop lalu merge otomatis
         if: steps.check.outputs.ahead != '0'
         run: |
+          set -euo pipefail
           PR_NUMBER=$(gh pr list --base develop --head "${HEAD_BRANCH}" --state open --json number --jq '.[0].number // empty')
 
           if [ -z "$PR_NUMBER" ]; then
-            PR_NUMBER=$(gh pr create \
+            echo "Membuat PR baru dari ${HEAD_BRANCH} ke develop..."
+            PR_URL=$(gh pr create \
               --base develop \
               --head "${HEAD_BRANCH}" \
               --title "chore(${HEAD_BRANCH}): sync otomatis ke develop" \
-              --body "Pull Request ini dibuat otomatis dari branch \`${HEAD_BRANCH}\` menuju \`develop\`." \
-              | grep -oE '[0-9]+$' || true)
-            if [ -z "$PR_NUMBER" ]; then
-              PR_NUMBER=$(gh pr list --base develop --head "${HEAD_BRANCH}" --state open --json number --jq '.[0].number // empty')
-            fi
-            echo "PR baru dibuat: #${PR_NUMBER}"
+              --body "Pull Request ini dibuat otomatis dari branch \`${HEAD_BRANCH}\` menuju \`develop\`.")
+            echo "PR dibuat: ${PR_URL}"
+            PR_NUMBER=$(echo "${PR_URL}" | grep -oE '[0-9]+$')
           else
             echo "PR terbuka sudah ada: #${PR_NUMBER}"
           fi
 
-          if [ -n "$PR_NUMBER" ]; then
-            gh pr merge "${PR_NUMBER}" --merge || {
-              echo "PR #${PR_NUMBER} tidak bisa di-merge otomatis (kemungkinan ada konflik atau check wajib)."
-              exit 0
-            }
-            echo "PR #${PR_NUMBER} berhasil di-merge ke develop."
-          fi
+          echo "Mencoba merge PR #${PR_NUMBER} ke develop..."
+          gh pr merge "${PR_NUMBER}" --merge
+          echo "PR #${PR_NUMBER} berhasil di-merge ke develop."
