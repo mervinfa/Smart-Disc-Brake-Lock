@@ -4,6 +4,12 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 08:50 WIB - Mervin
+
+#### Changed
+
+- [M] Menghapus dua cincin dasar (`baseRing` dan `glowRing`) di bawah model 3D cakram rem pada `DiscLock3D.tsx` serta menengahkan ulang titik fokus kamera.
+
 ### 2026-12-31 08:44 WIB - Mervin
 
 #### Fixed
