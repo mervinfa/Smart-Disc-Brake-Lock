@@ -4,6 +4,43 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-30 23:57 WIB - Mervin
+
+#### Changed
+
+- [M] Menyederhanakan `DiscLock3D.tsx` menjadi tampilan 3D murni tanpa kotak kartu, tombol status, dan label teks; menyisakan hanya tombol panah kiri/kanan kaca untuk mengganti kondisi kunci cakram (`locked`, `unlocked`, `alarm`).
+
+### 2026-12-30 23:51 WIB - Mervin
+
+#### Changed
+
+- [S] Menghapus badge kapsul (`rounded-full`) di hero landing page `/` dan menggantinya dengan eyebrow tipografi `border-l-2 border-emerald-500`.
+- [S] Menambahkan animasi halus (`fadeUpSmooth`, `ambientDrift`, `smooth-card`, `scroll-behavior: smooth` dengan dukungan `prefers-reduced-motion`) dan efek permukaan kaca (`glass-panel` dengan `backdrop-blur-md` dan aksen cahaya opasitas rendah) di `apps/web/src/app/globals.css`, `page.tsx`, `AuthForm.tsx`, `DashboardClient.tsx`, dan `DiscLock3D.tsx`.
+
+### 2026-12-30 23:47 WIB - Mervin
+
+#### Added
+
+- [M] Menambahkan komponen 3D interaktif `DiscLock3D` (`apps/web/src/features/lock/DiscLock3D.tsx`) menggunakan Three.js dan `OrbitControls` dengan tema cakram rem motor dan gembok pintar yang dapat diputar 360 derajat, dilengkapi animasi status `TERKUNCI`, `TERBUKA`, dan `ALARM` serta cleanup WebGL penuh saat unmount.
+- [S] Dependensi `three` dan `@types/three` pada `apps/web/package.json`.
+
+#### Changed
+
+- [S] Memperbarui landing page `/` (`apps/web/src/app/page.tsx`) dengan hero dua kolom yang menampilkan model 3D interaktif 360 derajat, ringkasan metrik, dan transisi hover yang lebih rapi sesuai token `PRD.md` bagian 6.
+- [M] Menyematkan visualisasi `DiscLock3D` pada `DashboardClient.tsx` yang mengikuti status perangkat secara langsung (`locked`, `unlocked`, `alarm`) serta menjadikan logo header mengarah ke beranda `/`.
+
+### 2026-12-30 23:42 WIB - Mervin
+
+#### Added
+
+- [M] Menambahkan `supabase/seed.sql` (idempoten) untuk akun demo `demo@smartdisclock.id` beserta 1 perangkat `Motor Kampus Demo`, contoh `activity_logs`, dan `telemetry_snapshots`.
+- [M] Menambahkan uji unit `apps/web/src/features/auth/__tests__/schemas.test.ts` untuk memvalidasi aturan kekuatan password pendaftaran.
+
+#### Changed
+
+- [M] Memperketat `registerSchema` di `apps/web/src/features/auth/schemas.ts` (minimal 8 karakter, minimal 1 huruf kapital, dan minimal 1 simbol).
+- [M] Menyempurnakan tampilan `AuthForm.tsx` dengan tombol kembali ke beranda, toggle tampilkan/sembunyikan password, serta indikator syarat keamanan password secara langsung saat daftar.
+
 ### 2026-12-30 23:32 WIB - Mervin
 
 #### Changed

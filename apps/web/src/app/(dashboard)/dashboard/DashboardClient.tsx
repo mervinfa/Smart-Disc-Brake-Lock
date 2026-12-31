@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AlarmStatusCard, EmergencyBanner, useSirenAudio } from "@/features/alarm";
 import { BatteryCard } from "@/features/battery";
 import { TriggerChart } from "@/features/charts";
-import { LockStatusCard } from "@/features/lock";
+import { DiscLock3D, LockStatusCard } from "@/features/lock";
 import { LogSection } from "@/features/logs";
 import { SimulationPanel, type SimulationState } from "@/features/simulation";
 import { clearRealtimeTokenCache, createRealtimeClient } from "@/lib/realtime";
@@ -280,17 +280,22 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
         : "Realtime Terputus";
 
   return (
-    <div className="mx-auto min-h-screen w-full max-w-6xl space-y-5 px-4 py-6">
-      <header className="flex flex-col gap-4 rounded-xl border border-zinc-800 bg-zinc-900 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-500 text-zinc-950">
-            <Lock className="h-5 w-5" strokeWidth={2} />
+    <div className="relative mx-auto min-h-screen w-full max-w-6xl space-y-5 overflow-x-clip px-4 py-6">
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="anim-ambient absolute -left-20 top-0 h-80 w-80 rounded-full bg-emerald-500/8 blur-3xl" />
+        <div className="anim-ambient absolute right-0 top-1/3 h-96 w-96 rounded-full bg-sky-500/6 blur-3xl [animation-delay:4s]" />
+      </div>
+
+      <header className="glass-panel anim-fade-up flex flex-col gap-4 rounded-xl p-4 sm:flex-row sm:items-center sm:justify-between">
+        <Link href="/" className="flex items-center gap-3">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500 text-zinc-950">
+            <Lock className="h-5 w-5" strokeWidth={2.2} />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-zinc-100">Smart Disc Lock</h1>
+            <h1 className="text-lg font-bold tracking-tight text-zinc-100">Smart Disc Lock</h1>
             <p className="font-mono text-xs text-zinc-400">{userEmail}</p>
           </div>
-        </div>
+        </Link>
 
         <div className="flex flex-wrap items-center gap-2">
           <span
@@ -445,29 +450,42 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
           </p>
         </section>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-3">
-          <LockStatusCard
-            isLocked={displayedLocked}
-            isOffline={isOffline}
-            updatedAt={activeDevice?.updated_at ?? null}
-          />
-          <AlarmStatusCard
-            isAlarmActive={displayedAlarm}
-            isProtectionEnabled={displayedProtection}
-            waitingCommand={waitingCommand}
-            audioEnabled={siren.enabled}
-            isTestingAudio={siren.isTesting}
-            lastAlarmAt={summaryQuery.data?.lastAlarmAt ?? null}
-            lastAlarmOffAt={summaryQuery.data?.lastAlarmOffAt ?? null}
-            lastDurationSeconds={summaryQuery.data?.lastDurationSeconds ?? null}
-            onToggleProtection={handleToggleProtection}
-            onToggleAudio={siren.toggleEnabled}
-            onTestSound={siren.playTest}
-          />
-          <BatteryCard
-            percent={displayedBatteryPercent}
-            voltage={displayedBatteryVoltage}
-          />
+        <div className="grid gap-4 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <DiscLock3D
+              initialMode={
+                displayedAlarm ? "alarm" : displayedLocked ? "locked" : "unlocked"
+              }
+              showControls={false}
+              heightClassName="h-[300px] sm:h-[340px]"
+            />
+          </div>
+          <div className="grid gap-4 lg:col-span-7">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <LockStatusCard
+                isLocked={displayedLocked}
+                isOffline={isOffline}
+                updatedAt={activeDevice?.updated_at ?? null}
+              />
+              <BatteryCard
+                percent={displayedBatteryPercent}
+                voltage={displayedBatteryVoltage}
+              />
+            </div>
+            <AlarmStatusCard
+              isAlarmActive={displayedAlarm}
+              isProtectionEnabled={displayedProtection}
+              waitingCommand={waitingCommand}
+              audioEnabled={siren.enabled}
+              isTestingAudio={siren.isTesting}
+              lastAlarmAt={summaryQuery.data?.lastAlarmAt ?? null}
+              lastAlarmOffAt={summaryQuery.data?.lastAlarmOffAt ?? null}
+              lastDurationSeconds={summaryQuery.data?.lastDurationSeconds ?? null}
+              onToggleProtection={handleToggleProtection}
+              onToggleAudio={siren.toggleEnabled}
+              onTestSound={siren.playTest}
+            />
+          </div>
         </div>
       )}
 
