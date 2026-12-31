@@ -9,7 +9,7 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 #### Changed
 
 - [M] Menyelaraskan `EmergencyBanner.tsx`, `SimulationPanel.tsx`, dan `DashboardClient.tsx` sesuai `docs/DESIGN.md`: `tabular-nums`, sentence case, stroke ikon `1.75`, dan permukaan kaca `.glass-panel`.
-- [N] Menyamakan validasi kekuatan kata sandi pada `apps/mobile/src/features/auth/schemas.ts` (minimal 8 karakter, minimal 1 huruf kapital, dan minimal 1 simbol) agar seragam dengan pendaftaran web.
+- [S] Menyelesaikan konflik merge `origin/develop` pada `docs/CHANGELOG.md` dan mempertahankan pembaruan `apps/mobile/src/features/auth/schemas.ts` milik Naufal.
 
 ### 2026-12-31 09:54 WIB - Mervin
 
@@ -21,6 +21,12 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 - [M] Merapikan `LockStatusCard.tsx`, `BatteryCard.tsx`, dan `AlarmStatusCard.tsx` mengikuti prinsip `unslop`: sentence case pada label kartu, `tabular-nums` pada angka dan waktu `formatWib()`, stroke ikon seragam (`1.75`), dan permukaan kaca `.glass-panel`.
 - [N] Merapikan `apps/web/src/app/about/page.tsx` dan `apps/web/src/app/download/page.tsx` (disetujui pemilik proyek pada sesi berjalan): memakai `logo.png`, menghapus badge kapsul `rounded-full` dan label uppercase berjarak lebar, menyelaraskan daftar tim menjadi 3 anggota (Naufal, Irsyad, Mervin), serta menyeragamkan header mobile dan permukaan kaca.
+
+### 2026-12-31 09:30 WIB - Naufal
+
+#### Added
+
+- [N] Menautkan proyek EAS Build (`@ahmadnaufal14/smart-disc-lock`) pada `apps/mobile/app.json` dan menyelesaikan build APK Android profil `preview` (`com.smartdisclock.app` v0.1.0 build 1).
 
 ### 2026-12-31 09:26 WIB - Mervin
 
@@ -91,6 +97,18 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 - [M] Menjauhkan posisi kamera (`2.8, 1.9, 8.6`), menyesuaikan skala model (`0.88`), dan menambah tinggi kanvas pada landing page agar objek 3D cakram rem, kaliper, gembok, dan cincin dasar tidak terpotong di tepi frame.
 
+### 2026-12-31 08:40 WIB - Naufal
+
+#### Changed
+
+- [N] Menyelaraskan dependensi `apps/mobile/package.json` ke Expo SDK 58 (`expo@~58.1.5`, `expo-router@~58.1.2`, `react@^19.3.0`, `react-native@0.88.2`, `lucide-react-native@^1.97.0`) agar serasi dengan Metro `0.88.2`, NativeWind `4.2.7`, dan React 19 di monorepo serta lolos `expo export --platform android`.
+- [N] Menyelaraskan validasi kata sandi pendaftaran mobile (`apps/mobile/src/features/auth/schemas.ts` dan `RegisterForm.tsx`) dengan aturan web (minimal 8 karakter, 1 huruf kapital, dan 1 simbol beserta indikator langsung).
+
+#### Fixed
+
+- [N] Memperbaiki 4 ketidakcocokan tipe TypeScript React Native 0.88 / Expo 58 pada `app/_layout.tsx`, `LoginForm.tsx`, `RegisterForm.tsx`, dan `LogListScreen.tsx` sehingga `npm run typecheck` di seluruh monorepo hijau.
+- [S] Menyinkronkan `package-lock.json` dengan pembaruan dependensi `apps/mobile` dan `apps/web` hasil merge `origin/main` dan `origin/develop`.
+
 ### 2026-12-30 23:57 WIB - Mervin
 
 #### Changed
@@ -151,6 +169,17 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 #### Fixed
 
 - [M] Memperbaiki `.github/workflows/auto-pr-develop.yml` dengan `set -euo pipefail`, membandingkan `origin/develop..HEAD`, dan menghapus `|| true` yang sebelumnya menyembunyikan kegagalan `gh pr create` sehingga status tampak hijau meski PR tidak terbuat.
+
+### 2026-12-30 22:10 WIB - Naufal
+
+#### Changed
+
+- [N] Mengubah mode `raw` (1 sampai 2 hari) pada grafik web (`TriggerChart`) dan mobile (`TriggerChartScreen`) menjadi grafik titik per kejadian (`ScatterChart` di Recharts dan `LineChart` tanpa garis di `react-native-gifted-charts`) sesuai `TDD.md` bagian 4.7, dilengkapi uji unit pemetaan seri titik.
+- [N] Merapikan tata letak responsif filter tanggal dan daftar kartu di `LogSection` serta kontrol tanggal di `TriggerChart` agar nyaman pada layout dua kolom dashboard 1280 px maupun mobile 375 px.
+
+#### Fixed
+
+- [N] Memperbaiki `typecheck` `@smart-disc-lock/mobile` pasca-integrasi monorepo dengan menambahkan augmentasi tipe `className` NativeWind di `apps/mobile/nativewind-env.d.ts` dan mengarahkan resolusi `@types/react` React 18 di `apps/mobile/tsconfig.json`.
 
 ### 2026-12-30 21:56 WIB - Mervin
 

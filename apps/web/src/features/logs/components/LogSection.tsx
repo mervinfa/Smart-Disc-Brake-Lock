@@ -110,8 +110,8 @@ export function LogSection({ deviceId }: LogSectionProps) {
       </div>
 
       <div className="mt-5 space-y-4 rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-          <div className="md:col-span-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
             <label
               htmlFor="log-start-date"
               className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-zinc-400"
@@ -128,7 +128,7 @@ export function LogSection({ deviceId }: LogSectionProps) {
             />
           </div>
 
-          <div className="md:col-span-3">
+          <div>
             <label
               htmlFor="log-end-date"
               className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-zinc-400"
@@ -145,7 +145,7 @@ export function LogSection({ deviceId }: LogSectionProps) {
             />
           </div>
 
-          <div className="md:col-span-6">
+          <div className="sm:col-span-2">
             <label
               htmlFor="log-search-query"
               className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-zinc-400"
@@ -260,7 +260,7 @@ export function LogSection({ deviceId }: LogSectionProps) {
           </div>
         ) : (
           <>
-            <div className="hidden overflow-x-auto rounded-xl border border-zinc-800 md:block">
+            <div className="hidden overflow-x-auto rounded-xl border border-zinc-800 2xl:block">
               <table className="w-full border-collapse text-left text-sm">
                 <thead className="border-b border-zinc-800 bg-zinc-950 text-xs uppercase tracking-wider text-zinc-400">
                   <tr>
@@ -298,7 +298,7 @@ export function LogSection({ deviceId }: LogSectionProps) {
               </table>
             </div>
 
-            <ul className="space-y-2.5 md:hidden">
+            <ul className="space-y-2.5 2xl:hidden">
               {rows.map((row) => {
                 const badge = EVENT_BADGE_STYLES[row.event_type];
                 return (

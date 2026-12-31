@@ -2,6 +2,7 @@
   "expo": {
     "name": "Smart Disc Lock",
     "slug": "smart-disc-lock",
+    "owner": "ahmadnaufal14",
     "version": "0.1.0",
     "orientation": "portrait",
     "scheme": "smartdisclock",
@@ -23,6 +24,16 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "0df7f376-9428-4c85-9832-45bef6e4c571"
+      }
     }
   }
 }

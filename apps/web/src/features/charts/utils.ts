@@ -1,5 +1,13 @@
 import { formatWib } from "@smart-disc-lock/shared";
-import type { BucketSeriesItem, ChartDatum, RawSeriesItem, TriggerSeriesData } from "./types";
+import type {
+  BucketSeriesItem,
+  ChartDatum,
+  ChartEventType,
+  RawScatterPoint,
+  RawScatterSeries,
+  RawSeriesItem,
+  TriggerSeriesData,
+} from "./types";
 
 const WIB_OFFSET_MS = 7 * 3_600_000;
 const DAY_MS = 86_400_000;
@@ -32,6 +40,50 @@ export function splitWibDateTime(input: string | number | Date): {
     dateLine: fullWib.slice(0, lastSpace),
     timeLine: fullWib.slice(lastSpace + 1),
   };
+}
+
+export function eventTypeToLane(eventType: ChartEventType): 1 | 2 | 3 {
+  if (eventType === "LOCKED") return 1;
+  if (eventType === "UNLOCKED") return 2;
+  return 3;
+}
+
+export function laneToLabel(lane: number): string {
+  if (lane === 1) return "LOCKED";
+  if (lane === 2) return "UNLOCKED";
+  if (lane === 3) return "ALARM_ON";
+  return "";
+}
+
+export function mapRawItemsToScatterSeries(
+  items: ReadonlyArray<RawSeriesItem>
+): RawScatterSeries {
+  const locked: RawScatterPoint[] = [];
+  const unlocked: RawScatterPoint[] = [];
+  const alarmOn: RawScatterPoint[] = [];
+
+  for (const item of items) {
+    const x = Date.parse(item.occurred_at);
+    if (Number.isNaN(x)) continue;
+    const parts = splitWibDateTime(item.occurred_at);
+    const point: RawScatterPoint = {
+      id: item.id,
+      x,
+      y: eventTypeToLane(item.event_type),
+      eventType: item.event_type,
+      fullWib: parts.fullWib,
+      dateLine: parts.dateLine,
+      timeLine: parts.timeLine,
+      title: item.title,
+      description: item.description,
+    };
+
+    if (item.event_type === "LOCKED") locked.push(point);
+    else if (item.event_type === "UNLOCKED") unlocked.push(point);
+    else alarmOn.push(point);
+  }
+
+  return { locked, unlocked, alarmOn };
 }
 
 export function mapRawItemsToChartData(items: ReadonlyArray<RawSeriesItem>): ChartDatum[] {
