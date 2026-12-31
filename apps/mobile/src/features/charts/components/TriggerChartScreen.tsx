@@ -7,7 +7,7 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { BarChart } from "react-native-gifted-charts";
+import { BarChart, LineChart } from "react-native-gifted-charts";
 import { AlertCircle, BarChart3, Calendar, RefreshCw } from "lucide-react-native";
 import { colors } from "@smart-disc-lock/shared";
 import { useDevices } from "@/features/dashboard";
@@ -45,7 +45,7 @@ export function TriggerChartScreen() {
     setSelectedPoint(null);
   }
 
-  const chartData = useMemo(
+  const barChartData = useMemo(
     () =>
       points.map((point) => ({
         stacks: [
@@ -72,12 +72,35 @@ export function TriggerChartScreen() {
     [points]
   );
 
+  const rawDotData = useMemo(
+    () =>
+      points.map((point) => {
+        const isAlarm = point.alarmOn > 0;
+        const isUnlocked = point.unlocked > 0;
+        const laneValue = isAlarm ? 3 : isUnlocked ? 2 : 1;
+        const dotColor = isAlarm
+          ? colors.rose[500]
+          : isUnlocked
+            ? colors.sky[500]
+            : colors.emerald[500];
+
+        return {
+          value: laneValue,
+          label: `${point.dateLine}\n${point.timeLine}`,
+          dataPointColor: dotColor,
+          dataPointRadius: 6,
+          onPress: () => setSelectedPoint(point),
+        };
+      }),
+    [points]
+  );
+
   const modeLabel =
     mode === "raw"
-      ? "Mode Detail Per Kejadian (1 sampai 2 hari)"
+      ? "Titik per kejadian (1 sampai 2 hari)"
       : mode === "hour"
-        ? "Mode Agregasi Per Jam WIB (3 sampai 14 hari)"
-        : "Mode Agregasi Per Hari WIB (15 sampai 92 hari)";
+        ? "Batang agregasi per jam WIB (3 sampai 14 hari)"
+        : "Batang agregasi per hari WIB (15 sampai 92 hari)";
 
   return (
     <ScrollView
@@ -220,7 +243,7 @@ export function TriggerChartScreen() {
               <Text className="font-sans-bold text-sm text-zinc-950">Coba Lagi</Text>
             </Pressable>
           </View>
-        ) : chartData.length === 0 ? (
+        ) : points.length === 0 ? (
           <View className="items-center py-8">
             <Text className="font-sans-semibold text-sm text-zinc-100">
               Belum ada data trigger
@@ -229,11 +252,48 @@ export function TriggerChartScreen() {
               Tidak ada kejadian LOCKED, UNLOCKED, atau ALARM_ON pada rentang ini.
             </Text>
           </View>
+        ) : mode === "raw" ? (
+          <>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+              <LineChart
+                data={rawDotData}
+                thickness={0}
+                color="transparent"
+                spacing={64}
+                initialSpacing={28}
+                maxValue={3}
+                noOfSections={3}
+                yAxisLabelTexts={["", "LOCK", "OPEN", "ALARM"]}
+                xAxisThickness={1}
+                yAxisThickness={1}
+                xAxisColor={colors.zinc[800]}
+                yAxisColor={colors.zinc[800]}
+                rulesColor={colors.zinc[800]}
+                yAxisTextStyle={{
+                  color: colors.zinc[400],
+                  fontSize: 9,
+                  fontFamily: "JetBrainsMono_500Medium",
+                }}
+                xAxisLabelTextStyle={{
+                  color: colors.zinc[400],
+                  fontSize: 9,
+                  fontFamily: "JetBrainsMono_500Medium",
+                  textAlign: "center",
+                }}
+                xAxisLabelsHeight={32}
+                isAnimated={false}
+              />
+            </ScrollView>
+
+            <Text className="mt-3 font-sans text-xs text-zinc-500">
+              Ketuk titik kejadian untuk melihat waktu persis WIB dan detail aktivitas.
+            </Text>
+          </>
         ) : (
           <>
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               <BarChart
-                stackData={chartData}
+                stackData={barChartData}
                 barWidth={26}
                 spacing={24}
                 noOfSections={4}

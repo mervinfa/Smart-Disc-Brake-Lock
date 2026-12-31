@@ -4,6 +4,18 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 08:40 WIB - Naufal
+
+#### Changed
+
+- [N] Menyelaraskan dependensi `apps/mobile/package.json` ke Expo SDK 58 (`expo@~58.1.5`, `expo-router@~58.1.2`, `react@^19.3.0`, `react-native@0.88.2`, `lucide-react-native@^1.97.0`) agar serasi dengan Metro `0.88.2`, NativeWind `4.2.7`, dan React 19 di monorepo serta lolos `expo export --platform android`.
+- [N] Menyelaraskan validasi kata sandi pendaftaran mobile (`apps/mobile/src/features/auth/schemas.ts` dan `RegisterForm.tsx`) dengan aturan web (minimal 8 karakter, 1 huruf kapital, dan 1 simbol beserta indikator langsung).
+
+#### Fixed
+
+- [N] Memperbaiki 4 ketidakcocokan tipe TypeScript React Native 0.88 / Expo 58 pada `app/_layout.tsx`, `LoginForm.tsx`, `RegisterForm.tsx`, dan `LogListScreen.tsx` sehingga `npm run typecheck` di seluruh monorepo hijau.
+- [S] Menyinkronkan `package-lock.json` dengan pembaruan dependensi `apps/mobile` dan `apps/web` hasil merge `origin/main` dan `origin/develop`.
+
 ### 2026-12-30 23:57 WIB - Mervin
 
 #### Changed
@@ -64,6 +76,17 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 #### Fixed
 
 - [M] Memperbaiki `.github/workflows/auto-pr-develop.yml` dengan `set -euo pipefail`, membandingkan `origin/develop..HEAD`, dan menghapus `|| true` yang sebelumnya menyembunyikan kegagalan `gh pr create` sehingga status tampak hijau meski PR tidak terbuat.
+
+### 2026-12-30 22:10 WIB - Naufal
+
+#### Changed
+
+- [N] Mengubah mode `raw` (1 sampai 2 hari) pada grafik web (`TriggerChart`) dan mobile (`TriggerChartScreen`) menjadi grafik titik per kejadian (`ScatterChart` di Recharts dan `LineChart` tanpa garis di `react-native-gifted-charts`) sesuai `TDD.md` bagian 4.7, dilengkapi uji unit pemetaan seri titik.
+- [N] Merapikan tata letak responsif filter tanggal dan daftar kartu di `LogSection` serta kontrol tanggal di `TriggerChart` agar nyaman pada layout dua kolom dashboard 1280 px maupun mobile 375 px.
+
+#### Fixed
+
+- [N] Memperbaiki `typecheck` `@smart-disc-lock/mobile` pasca-integrasi monorepo dengan menambahkan augmentasi tipe `className` NativeWind di `apps/mobile/nativewind-env.d.ts` dan mengarahkan resolusi `@types/react` React 18 di `apps/mobile/tsconfig.json`.
 
 ### 2026-12-30 21:56 WIB - Mervin
 

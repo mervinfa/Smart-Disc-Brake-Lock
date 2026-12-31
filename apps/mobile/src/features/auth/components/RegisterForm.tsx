@@ -3,10 +3,10 @@ import { ActivityIndicator, Pressable, Text, TextInput, View } from "react-nativ
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useRouter } from "expo-router";
-import { Shield, UserPlus } from "lucide-react-native";
+import { Check, Circle, Shield, UserPlus } from "lucide-react-native";
 import { colors } from "@smart-disc-lock/shared";
 import { getSupabaseClient } from "@/lib/supabase";
-import { registerSchema, type RegisterInput } from "../schemas";
+import { passwordRequirements, registerSchema, type RegisterInput } from "../schemas";
 
 export function RegisterForm() {
   const router = useRouter();
@@ -16,11 +16,14 @@ export function RegisterForm() {
   const {
     control,
     handleSubmit,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<RegisterInput>({
     resolver: zodResolver(registerSchema),
     defaultValues: { fullName: "", email: "", password: "" },
   });
+
+  const passwordValue = watch("password");
 
   async function onSubmit(values: RegisterInput): Promise<void> {
     setServerError(null);
@@ -156,10 +159,34 @@ export function RegisterForm() {
               {errors.password.message}
             </Text>
           ) : null}
+
+          <View className="mt-2.5 gap-1">
+            {passwordRequirements.map((req) => {
+              const met = req.test(passwordValue);
+              return (
+                <View key={req.id} className="flex-row items-center">
+                  {met ? (
+                    <Check size={13} color={colors.emerald[400]} strokeWidth={2} />
+                  ) : (
+                    <Circle size={13} color={colors.zinc[500]} strokeWidth={2} />
+                  )}
+                  <Text
+                    className={`ml-1.5 font-sans text-xs ${
+                      met ? "text-emerald-400" : "text-zinc-500"
+                    }`}
+                  >
+                    {req.label}
+                  </Text>
+                </View>
+              );
+            })}
+          </View>
         </View>
 
         <Pressable
-          onPress={handleSubmit(onSubmit)}
+          onPress={() => {
+            void handleSubmit(onSubmit)();
+          }}
           disabled={isSubmitting}
           className="min-h-[48px] flex-row items-center justify-center rounded-xl bg-emerald-500 px-4 active:opacity-90 disabled:opacity-60"
         >

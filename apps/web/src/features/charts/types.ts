@@ -41,3 +41,21 @@ export interface ChartDatum {
   alarmOn: number;
   rawTitle?: string;
 }
+
+export interface RawScatterPoint {
+  id: string;
+  x: number;
+  y: 1 | 2 | 3;
+  eventType: ChartEventType;
+  fullWib: string;
+  dateLine: string;
+  timeLine: string;
+  title: string;
+  description: string | null;
+}
+
+export interface RawScatterSeries {
+  locked: RawScatterPoint[];
+  unlocked: RawScatterPoint[];
+  alarmOn: RawScatterPoint[];
+}
