@@ -4,6 +4,13 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 09:09 WIB - Mervin
+
+#### Changed
+
+- [S] Memposisikan judul dan paragraf `Tentang alat` di tengah dan rata agar simetris pada `apps/web/src/app/page.tsx`.
+- [S] Mengganti bagian teks `Cara kerja` dengan bagian `Tampilan aplikasi` yang menampilkan mockup interaktif dashboard web dan aplikasi Android secara berdampingan (dengan animasi scroll dua arah).
+
 ### 2026-12-31 09:04 WIB - Mervin
 
 #### Added
