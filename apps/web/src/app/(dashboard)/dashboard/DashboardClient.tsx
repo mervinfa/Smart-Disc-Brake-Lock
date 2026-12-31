@@ -265,19 +265,25 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
     });
   }
 
-  const badgeDot =
-    connectionState === "connected"
-      ? "bg-sky-400"
-      : connectionState === "connecting"
-        ? "bg-amber-400"
-        : "bg-rose-400";
+  const badgeDot = simActive
+    ? "bg-indigo-400"
+    : !activeDevice
+      ? "bg-zinc-500"
+      : connectionState === "connected"
+        ? "bg-sky-400"
+        : connectionState === "connecting"
+          ? "bg-amber-400"
+          : "bg-rose-400";
 
-  const badgeLabel =
-    connectionState === "connected"
-      ? "Realtime terhubung"
-      : connectionState === "connecting"
-        ? "Menghubungkan"
-        : "Realtime terputus";
+  const badgeLabel = simActive
+    ? "Mode simulasi aktif"
+    : !activeDevice
+      ? "Belum ada perangkat"
+      : connectionState === "connected"
+        ? "Realtime terhubung"
+        : connectionState === "connecting"
+          ? "Menghubungkan"
+          : "Realtime terputus";
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
@@ -399,7 +405,7 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
         </div>
       )}
 
-      {showRegisterForm && (
+      {showRegisterForm && !simActive && (
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -447,14 +453,14 @@ export function DashboardClient({ initialDevices, userEmail }: DashboardClientPr
           </p>
         </section>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+        <div className="grid items-center gap-6 lg:grid-cols-12">
+          <div className="flex items-center justify-center lg:col-span-5">
             <DiscLock3D
               initialMode={
                 displayedAlarm ? "alarm" : displayedLocked ? "locked" : "unlocked"
               }
               showControls={false}
-              heightClassName="h-[300px] sm:h-[340px]"
+              heightClassName="h-[300px] sm:h-[360px]"
             />
           </div>
           <div className="grid gap-4 lg:col-span-7">

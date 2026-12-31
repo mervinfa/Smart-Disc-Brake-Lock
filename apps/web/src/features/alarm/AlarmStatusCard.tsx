@@ -55,53 +55,55 @@ export function AlarmStatusCard({
           {isAlarmActive ? "Bahaya" : "Aman"}
         </span>
         {waitingCommand && (
-          <span className="rounded-md border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-xs text-amber-400">
+          <span className="rounded-md border border-zinc-700 bg-zinc-950 px-2 py-0.5 text-xs text-amber-400">
             Menunggu perangkat
           </span>
         )}
       </div>
 
-      <div className="mt-4 grid gap-2 sm:grid-cols-3">
+      <div className="mt-5 grid gap-2 sm:grid-cols-3">
         <button
           type="button"
           onClick={onToggleProtection}
           disabled={waitingCommand}
-          className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border px-3 text-xs font-medium transition disabled:opacity-60 ${
-            isProtectionEnabled
-              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/15"
-              : "border-zinc-700 bg-zinc-950 text-zinc-400 hover:border-zinc-600 hover:text-zinc-100"
-          }`}
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-xs font-medium text-zinc-100 transition hover:border-zinc-600 disabled:opacity-60"
         >
-          Proteksi: {isProtectionEnabled ? "ON" : "OFF"}
+          <span
+            className={`h-1.5 w-1.5 rounded-full ${
+              isProtectionEnabled ? "bg-emerald-500" : "bg-zinc-500"
+            }`}
+          />
+          <span>Proteksi {isProtectionEnabled ? "ON" : "OFF"}</span>
         </button>
 
         <button
           type="button"
           onClick={onToggleAudio}
-          className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border px-3 text-xs font-medium transition ${
-            audioEnabled
-              ? "border-sky-500/40 bg-sky-500/10 text-sky-400 hover:bg-sky-500/15"
-              : "border-zinc-700 bg-zinc-950 text-zinc-400 hover:border-zinc-600 hover:text-zinc-100"
-          }`}
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-xs font-medium text-zinc-100 transition hover:border-zinc-600"
         >
           {audioEnabled ? (
-            <Volume2 className="h-4 w-4" strokeWidth={1.75} />
+            <Volume2 className="h-4 w-4 text-sky-400" strokeWidth={1.75} />
           ) : (
-            <VolumeX className="h-4 w-4" strokeWidth={1.75} />
+            <VolumeX className="h-4 w-4 text-zinc-500" strokeWidth={1.75} />
           )}
-          Sirine web: {audioEnabled ? "ON" : "OFF"}
+          <span>Sirine web {audioEnabled ? "ON" : "OFF"}</span>
         </button>
 
         <button
           type="button"
           onClick={onTestSound}
-          className="min-h-[44px] rounded-lg border border-zinc-700 bg-zinc-950 px-3 text-xs font-medium text-amber-400 transition hover:border-amber-500/50 hover:bg-amber-500/10"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-xs font-medium text-zinc-100 transition hover:border-zinc-600"
         >
-          {isTestingAudio ? "Memutar..." : "Tes bunyi"}
+          <span
+            className={`h-1.5 w-1.5 rounded-full ${
+              isTestingAudio ? "bg-amber-400" : "bg-zinc-500"
+            }`}
+          />
+          <span>{isTestingAudio ? "Memutar..." : "Tes bunyi"}</span>
         </button>
       </div>
 
-      <dl className="mt-4 grid gap-3 border-t border-zinc-800 pt-4 text-xs sm:grid-cols-3">
+      <dl className="mt-5 grid gap-3 border-t border-zinc-800 pt-4 text-xs sm:grid-cols-3">
         <div>
           <dt className="text-zinc-500">Terakhir nyala</dt>
           <dd className="mt-1 font-mono tabular-nums text-zinc-400">
