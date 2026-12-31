@@ -219,22 +219,37 @@ export default function HomePage() {
                 Tim
               </h2>
             </ScrollReveal>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
-              <ScrollReveal delayMs={120} direction="left">
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              <ScrollReveal delayMs={100} direction="up">
                 <div className="border-l-2 border-zinc-800 pl-5 transition-colors duration-500 hover:border-emerald-500">
-                  <p className="text-base font-semibold text-zinc-100">Mervin</p>
-                  <p className="mt-1 text-sm text-zinc-400">
-                    Backend Supabase, firmware ESP32, autentikasi, dashboard web,
-                    dan deploy Vercel.
+                  <p className="text-base font-semibold text-zinc-100">Naufal</p>
+                  <p className="mt-0.5 font-mono text-xs text-emerald-400">
+                    Programmer
+                  </p>
+                  <p className="mt-2 text-sm text-zinc-400">
+                    Coding ESP32, sensor, komunikasi MQTTS, dan Bluetooth.
                   </p>
                 </div>
               </ScrollReveal>
-              <ScrollReveal delayMs={240} direction="right">
+              <ScrollReveal delayMs={220} direction="up">
                 <div className="border-l-2 border-zinc-800 pl-5 transition-colors duration-500 hover:border-emerald-500">
-                  <p className="text-base font-semibold text-zinc-100">Naufal</p>
-                  <p className="mt-1 text-sm text-zinc-400">
-                    Aplikasi Android (Expo), halaman About dan Download APK, filter
-                    log, serta grafik trigger WIB.
+                  <p className="text-base font-semibold text-zinc-100">Irsyad</p>
+                  <p className="mt-0.5 font-mono text-xs text-emerald-400">
+                    Desainer Casing
+                  </p>
+                  <p className="mt-2 text-sm text-zinc-400">
+                    Desain CAD/3D print bodi gembok dan mounting.
+                  </p>
+                </div>
+              </ScrollReveal>
+              <ScrollReveal delayMs={340} direction="up">
+                <div className="border-l-2 border-zinc-800 pl-5 transition-colors duration-500 hover:border-emerald-500">
+                  <p className="text-base font-semibold text-zinc-100">Mervin</p>
+                  <p className="mt-0.5 font-mono text-xs text-emerald-400">
+                    Pengembang Dashboard
+                  </p>
+                  <p className="mt-2 text-sm text-zinc-400">
+                    Pembuatan web/mobile app dan integrasi data real-time.
                   </p>
                 </div>
               </ScrollReveal>

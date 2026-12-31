@@ -4,6 +4,12 @@ Semua perubahan penting proyek ini dicatat di berkas ini. Format mengikuti [Keep
 
 ## [Unreleased]
 
+### 2026-12-31 09:23 WIB - Mervin
+
+#### Changed
+
+- [S] Memperbarui bagian `Tim` di `apps/web/src/app/page.tsx` menjadi 3 anggota: Naufal (Programmer), Irsyad (Desainer Casing), dan Mervin (Pengembang Dashboard).
+
 ### 2026-12-31 09:16 WIB - Mervin
 
 #### Added
